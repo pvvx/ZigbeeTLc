@@ -7,7 +7,7 @@
 
 #include "version_cfg.h"
 
-#if (BOARD == BOARD_TS0202_PIR1)
+#if (BOARD == BOARD_TS0202_PIR1) || (BOARD == BOARD_TS0202_PIR3)
 
 #define DEV_SERVICES (SERVICE_ZIGBEE | SERVICE_OTA | SERVICE_PIR | SERVICE_LED)
 
@@ -17,6 +17,7 @@
 #define DEF_OCCUPANCY_DELAY			35	// sec (PIR sensor)
 
 /* TS0202 (_TZ3000_lf56vpxj): Tuya ZigBee ZP01 (https://pvvx.github.io/TS0202_TZ3000)
+TS0202 (_TZ3000_6ygjfyll): Tuya ZigBee ZP01 (https://pvvx.github.io/TS0202_TZ3000_6ygjfyll)
 
 TLSR8258 1024/512K Flash
 
@@ -24,7 +25,14 @@ GPIO_PA7 - SWS, free, (debug TX)
 GPIO_PB4 - LED (to "1")
 GPIO_PC0 - KEY (to GND)
 GPIO_PD7 - PIR BS612 sens
+
+#if (BOARD == BOARD_TS0202_PIR1):
+ GPIO_PA0 - PIR R1 Q1 R BS612 ONTIME
+ GPIO_PA1 - PIR R2 Q1 R BS612 ONTIME
+ GPIO_PD3 - PIR R3 Q1 R BS612 ONTIME
+#endif
 */
+#if (BOARD == BOARD_TS0202_PIR1)
 
 #define BLE_MODEL_STR		"TS202PIR1"
 #define BLE_MAN_STR			"Tuya"
@@ -34,6 +42,18 @@ GPIO_PD7 - PIR BS612 sens
 
 // Battery & RF Power
 #define USE_BATTERY 	BATTERY_2AAA
+
+#else // (BOARD == BOARD_TS0202_PIR3)
+
+#define BLE_MODEL_STR		"TS202PIR3"
+#define BLE_MAN_STR			"Tuya"
+
+#define ZCL_BASIC_MFG_NAME     {4,'T','u','y','a'} // Tuya
+#define ZCL_BASIC_MODEL_ID	   {11,'T','S','2','0','2','P','I','R','3','-','z'} // TS202PIR3-z
+
+#define USE_BATTERY 	BATTERY_CR2450
+
+#endif
 
 // DISPLAY
 #define	USE_DISPLAY			0
@@ -51,6 +71,7 @@ GPIO_PD7 - PIR BS612 sens
 #define	USE_I2C_DRV			I2C_DRV_NONE
 
 // LED
+#define USE_BLINK_LED		1
 #define GPIO_LED			GPIO_PB4
 #define LED_ON				1
 #define LED_OFF				0
@@ -63,10 +84,19 @@ GPIO_PD7 - PIR BS612 sens
 #define GPIO_PIR			GPIO_PD7
 #define PIR_ON				1
 #define PIR_OFF				0
-#define PD7_FUNC		AS_GPIO
+#define PD7_FUNC			AS_GPIO
 #define PD7_OUTPUT_ENABLE	0
 #define PD7_INPUT_ENABLE	1
-//#define PULL_WAKEUP_SRC_PD7	PM_PIN_PULLUP_1M
+
+#if (BOARD == BOARD_TS0202_PIR3)
+//GPIO_PA0 - PIR R1 Q1 R BS612 ONLONE
+//GPIO_PA1 - PIR R2 Q1 R BS612 ONLONE
+//GPIO_PD3 - PIR R3 Q1 R BS612 ONLONE
+// Set Time Td ~10 sec
+#define PULL_WAKEUP_SRC_PA0	PM_PIN_PULLUP_10K
+#define PULL_WAKEUP_SRC_PA1	PM_PIN_PULLUP_10K
+#define PULL_WAKEUP_SRC_PD3	PM_PIN_PULLUP_10K
+#endif
 
 // VBAT
 #define SHL_ADC_VBAT		C5P // see in adc.h ADC_InputPchTypeDef

@@ -6,6 +6,7 @@
  *******************************************************************************************************/
 
 #include "tl_common.h"
+#if USE_BLE
 #include "app_main.h"
 #include "stack/ble/ble.h"
 #include "ble_cfg.h"
@@ -832,4 +833,4 @@ void user_ble_init(bool isRetention){
 	}
 }
 
-
+#endif // USE_BLE

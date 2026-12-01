@@ -42,36 +42,15 @@
 /**********************************************************************
  * LOCAL FUNCTIONS
  */
-
-#ifdef  GPIO_LED
-static inline void led_on(void) {
-#if LED_ON == 1
-	gpio_write(GPIO_LED, 1);
-	gpio_setup_up_down_resistor(GPIO_LED, PM_PIN_PULLUP_10K);
-#else
-	gpio_write(GPIO_LED, 0);
-	gpio_setup_up_down_resistor(GPIO_LED, PM_PIN_PULLDOWN_100K);
+#ifndef LED_OFF
+#define LED_OFF (!LED_ON)
 #endif
-}
-
-static inline void led_off(void) {
-#if LED_ON == 1
-	gpio_write(GPIO_LED, 0);
-	gpio_setup_up_down_resistor(GPIO_LED, PM_PIN_PULLDOWN_100K);
-#else
-	gpio_write(GPIO_LED, 1);
-	gpio_setup_up_down_resistor(GPIO_LED, PM_PIN_PULLUP_10K);
-#endif
-}
-#endif //GPIO_LED
-
 
 void light_on(void)
 {
-#ifdef  GPIO_LED
+#ifdef GPIO_LED
     led_on();
-#endif
-#if USE_DISPLAY
+#elif USE_DISPLAY
 	show_light(true);
     update_lcd();
 #endif
@@ -79,19 +58,20 @@ void light_on(void)
 
 void light_off(void)
 {
-#ifdef  GPIO_LED
+#ifdef GPIO_LED
     led_off();
-#endif
-#if USE_DISPLAY
+#elif USE_DISPLAY
 	show_light(false);
     update_lcd();
 #endif
 }
 
+/*
 void light_init(void)
 {
 	light_off();
 }
+*/
 
 s32 zclLightTimerCb(void *arg)
 {
@@ -113,8 +93,10 @@ s32 zclLightTimerCb(void *arg)
 		light_off();
 		interval = g_sensorAppCtx.ledOffTime;
 	}
+#ifndef GPIO_LED
 #ifdef USE_EPD
-	interval <<= 2;
+	interval <<= 2; // *4 ---  min 1 sec!
+#endif
 #endif
 	return interval;
 }
@@ -136,8 +118,10 @@ void light_blink_start(u8 times, u16 ledOnTime, u16 ledOffTime)
 		}
 		g_sensorAppCtx.ledOnTime = ledOnTime;
 		g_sensorAppCtx.ledOffTime = ledOffTime;
+#ifndef GPIO_LED
 #ifdef USE_EPD
-		interval <<= 2;
+		interval <<= 2; // *4 ---  min 1 sec!
+#endif
 #endif
 		g_sensorAppCtx.timerLedEvt = TL_ZB_TIMER_SCHEDULE(zclLightTimerCb, NULL, interval);
 	}
@@ -236,7 +220,7 @@ void task_keys(void) {
 			app_set_thb_report();
 #if !USE_BLE
 			if(zb_isDeviceJoinedNwk() && !g_sensorAppCtx.linkDown) {
-				app_fastPollWindow(30*1000);
+				app_fastPollWindow(20*1000);
 #ifdef ZCL_POLL_CTRL
 				sensorDevice_zclCheckInCmdSend();
 #endif

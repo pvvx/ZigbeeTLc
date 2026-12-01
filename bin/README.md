@@ -88,6 +88,8 @@
 | 57 | 0x0239 | [ZG-204ZV2](https://pvvx.github.io/ZG-204ZV) | [ZigBee](https://github.com/pvvx/ZigbeeTLc) |
 | 58 | 0x023A | [ZBEACON2-TH01-SHTC3](https://github.com/pvvx/ZigbeeTLc/issues/211) ZBEACON-TH01 v2.0 variant (SHTC3, SDA/SCL swapped, no TX pad), also sold as TS0201_TZ3000_rdhukkmi | [BLE](https://github.com/pvvx/ATC_MiThermometer) & [ZigBee](https://github.com/pvvx/ZigbeeTLc) |
 | 60 | 0x023C | [ZG-204ZS](https://pvvx.github.io/ZG-204ZS) Tuya / HOBEIAN Dual PIR + Skyrelay RC2417 mmWave Radar Presence Sensor | [ZigBee](https://github.com/pvvx/ZigbeeTLc) |
+| 61 | 0x023D | [KCTW1Z](https://github.com/pvvx/ZigbeeTLc/pull/310) Moes ZSS-KB-TH | [ZigBee](https://github.com/pvvx/ZigbeeTLc) |
+| 63 | 0x023F | [TS0202_TZ3000_6ygjfyll](https://pvvx.github.io/TS0202_TZ3000_6ygjfyll) | [ZigBee](https://github.com/pvvx/ZigbeeTLc) |
 
 * [Identification numbers of all firmwares](https://github.com/pvvx/pvvx.github.io?tab=readme-ov-file#id-numbers-of-alternative-firmware)
 

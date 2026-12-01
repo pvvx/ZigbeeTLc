@@ -85,7 +85,7 @@
 #define USE_SENSOR_SHT30		1
 
 // LED
-//#define USE_BLINK_LED		1 // Debug
+#define USE_BLINK_LED		1
 #define LED_ON				1
 #define LED_OFF				0
 #define GPIO_LED			GPIO_PC2

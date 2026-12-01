@@ -109,6 +109,12 @@ make -s -j VERSION_BIN=%SWVER% PROJECT_NAME=ZG204ZS POJECT_DEF="-DBOARD=BOARD_ZG
 make -s -j clean
 make -s -j VERSION_BIN=%SWVER% PROJECT_NAME=KCTW1Z POJECT_DEF="-DBOARD=BOARD_KCTW1Z" ZNAME="Tuya:KCTW1Z-z"
 @if not exist "bin\KCTW1Z%SWVER%.bin" goto :error
+make -s -j clean
+make -s -j VERSION_BIN=%SWVER% PROJECT_NAME=TS202PIR2 POJECT_DEF="-DBOARD=BOARD_TS0202_PIR2" ZNAME="Tuya:TS202PIR2-z"
+@if not exist "bin\TS202PIR2%SWVER%.bin" goto :error
+make -s -j clean
+make -s -j VERSION_BIN=%SWVER% PROJECT_NAME=TS202PIR3 POJECT_DEF="-DBOARD=BOARD_TS0202_PIR3" ZNAME="Tuya:TS202PIR3-z"
+@if not exist "bin\TS202PIR3%SWVER%.bin" goto :error
 @rem
 python3 make_z\zb_bin_ota.py bin\ZTS0201Z3000%SWVER%.bin bin\TS0201z%SWVER% -m0x1141 -i0xd3a3 -v0x01983001 -s"Tuya to ZigbeeTlc"
 python3 make_z\zb_bin_ota.py bin\ZTH01Z%SWVER%.bin bin\TH01Zz%SWVER% -m0x1141 -i0xd3a3 -v0x01993001 -s"Tuya to ZigbeeTlc"
@@ -128,6 +134,8 @@ python3 make_z\zb_bin_ota.py bin\ZG204ZL%SWVER%.bin bin\ZG204ZLz%SWVER% -m0x1286
 python3 make_z\zb_bin_ota.py bin\ZG204ZS%SWVER%.bin bin\ZG204ZSz%SWVER% -m0x1286 -i0x0203 -v0x99993001 -s"Sonoff to ZigbeeTlc"
 python3 make_z\zb_bin_ota.py bin\TS202PIR1%SWVER%.bin bin\TS202PIR1%SWVER% -m0x1141 -i0xd3a3 -v0x88993001 -s"Tuya to ZigbeeTlc"
 python3 make_z\zb_bin_ota.py bin\TH03ZBPS%SWVER%.bin bin\TH03ZBPSz%SWVER% -m0x1286 -i0x0202 -v0x10933607 -s"ZBeacon TH03 to ZigbeeTlc"
+python3 make_z\zb_bin_ota.py bin\TS202PIR3%SWVER%.bin bin\TS202PIR3z%SWVER% -m0x1141 -i0xd3a3 -v0x01993001 -s"Tuya PIR3 to ZigbeeTlc"
+
 cd .\bin\devbis
 start /wait convert.cmd %SWVER% 
 cd ..\..

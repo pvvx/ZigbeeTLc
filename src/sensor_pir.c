@@ -106,9 +106,6 @@ void task_pir(void) {
 					// if illuminance < minlevel
 #endif
 					{
-						// occupancy on
-//						zcl_occupAttr.occupancy = 1;
-//						g_sensorAppCtx.reportFlg = FLG_CHECK_REPORT; // check report table
 #if USE_REMOTE_ONOFF
 						if(pOnOff->onOff) {
 							// remote On/Off enable

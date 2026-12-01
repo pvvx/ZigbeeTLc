@@ -210,7 +210,7 @@ void sensorDevice_zclWriteReqCmd(u16 clusterId, zclWriteCmd_t *pWriteReqCmd)
 			}
 		}
 	} else
-#endif
+#endif // ZCL_ILLUMINANCE_LEVEL_SENSING
 #ifdef ZCL_THERMOSTAT_UI_CFG
 	if(clusterId == ZCL_CLUSTER_HAVC_USER_INTERFACE_CONFIG) {
 		zcl_thermostatConfig_save(0);
@@ -221,7 +221,7 @@ void sensorDevice_zclWriteReqCmd(u16 clusterId, zclWriteCmd_t *pWriteReqCmd)
 		zcl_dhumConfig_save(0);
 	} else
 #endif // ZCL_DIHUMIDIFICATION_CONTROL
-#if defined(ZCL_ILLUMINANCE_LEVEL_SENSING) && defined(ZCL_OCCUPANCY_SENSING)
+#if defined(ZCL_OCCUPANCY_SENSING)
 	if(clusterId == ZCL_CLUSTER_MS_OCCUPANCY_SENSING) {
 		zcl_occupanceConfig_save(0);
 	} else

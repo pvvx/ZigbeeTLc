@@ -35,9 +35,9 @@ GPIO_D4 - SDA
 #define USE_DISPLAY	0
 
 // BUTTON
-#define BUTTON1		GPIO_PB7
-#define BUTTON1_ON		0
-#define PB7_FUNC		AS_GPIO
+#define BUTTON1				GPIO_PB7
+#define BUTTON1_ON			0
+#define PB7_FUNC			AS_GPIO
 #define PB7_OUTPUT_ENABLE	0
 #define PB7_INPUT_ENABLE	1
 #define PULL_WAKEUP_SRC_PB7	PM_PIN_PULLUP_10K
@@ -47,16 +47,16 @@ GPIO_D4 - SDA
 #define I2C_CLOCK		400000
 
 // I2C - SCL
-#define I2C_SCL		GPIO_PA0
-#define PA0_FUNC		AS_GPIO
+#define I2C_SCL				GPIO_PA0
+#define PA0_FUNC			AS_GPIO
 #define PA0_INPUT_ENABLE	1
 #define PA0_OUTPUT_ENABLE	0
 #define PA0_DATA_OUT		0
 #define PULL_WAKEUP_SRC_PA0	PM_PIN_PULLUP_10K
 
 // I2C - SDA
-#define I2C_SDA		GPIO_PD4
-#define PD4_FUNC		AS_GPIO
+#define I2C_SDA				GPIO_PD4
+#define PD4_FUNC			AS_GPIO
 #define PD4_INPUT_ENABLE	1
 #define PD4_OUTPUT_ENABLE	0
 #define PD4_DATA_OUT		0
@@ -71,21 +71,22 @@ GPIO_D4 - SDA
 #define USE_SENSOR_SHT30	0
 
 // LED
-#define LED_ON			1
-#define LED_OFF		0
-#define GPIO_LED		GPIO_PB6
-#define PB6_FUNC		AS_GPIO
+#define USE_BLINK_LED		1
+#define LED_ON				1
+#define LED_OFF				0
+#define GPIO_LED			GPIO_PB6
+#define PB6_FUNC			AS_GPIO
 #define PB6_OUTPUT_ENABLE	1
 #define PB6_INPUT_ENABLE	1
 #define PB6_DATA_OUT		LED_OFF
 
 // VBAT
 #define SHL_ADC_VBAT		B0P
-#define GPIO_VBAT		GPIO_PB0
+#define GPIO_VBAT			GPIO_PB0
 #define PB0_INPUT_ENABLE	0
 #define PB0_DATA_OUT		1
 #define PB0_OUTPUT_ENABLE	1
-#define PB0_FUNC		AS_GPIO
+#define PB0_FUNC			AS_GPIO
 
 // UART
 #if ZBHCI_UART

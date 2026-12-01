@@ -23,11 +23,11 @@
  *******************************************************************************************************/
 
 #include "tl_common.h"
+#if USE_BLE && PM_ENABLE
 #include "zb_api.h"
 #include "zcl_include.h"
 #include "bdb.h"
 #include "ota.h"
-//#include "device.h"
 #include "app_ui.h"
 #include "zigbee_ble_switch.h"
 #include "stack/ble/ble_config.h"
@@ -36,8 +36,6 @@
 #include "ble_cfg.h"
 #include "bthome_beacon.h"
 #include "sensor_th.h"
-
-#if PM_ENABLE
 
 //extern volatile bool g_bleConnDoing;
 
@@ -105,4 +103,4 @@ void app_pm_task(void) {
 	}
 }
 
-#endif
+#endif // USE_BLE && PM_ENABLE

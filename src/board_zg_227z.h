@@ -74,6 +74,7 @@ GPIO_PC4 - SCL
 
 
 // LED
+#define USE_BLINK_LED		1
 #define LED_ON				0
 #define LED_OFF				1
 #define GPIO_LED			GPIO_PC2

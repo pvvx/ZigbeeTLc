@@ -64,6 +64,7 @@ GPIO_PC3 - SCL
 #define	PULL_WAKEUP_SRC_PB4	PM_PIN_PULLUP_1M
 
 // LED
+#define USE_BLINK_LED		1
 #define LED_ON				1
 #define LED_OFF				0
 #define GPIO_LED			GPIO_PB5

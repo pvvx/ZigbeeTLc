@@ -72,6 +72,7 @@ GPIO_C3 - LED
 
 
 // LED
+#define USE_BLINK_LED		1
 #define LED_ON				1
 #define LED_OFF				0
 #define GPIO_LED			GPIO_PB6

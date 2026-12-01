@@ -46,26 +46,26 @@ Segment layout:
                                        .  |  |  |
                                       dot low mid high
 
-      --T1.a--         --T2.a--            --T3.a--
-    |         |     |         |        |         |
-   T1.f      T1.b   T2.f     T2.b     T3.f      T3.b
-    |         |     |         |        |         |
-      --T1.g--         --T2.g--   .      --T3.g--
+     --T1.a--        --T2.a--            --T3.a--
+    |         |     |         |         |         |
+   T1.f      T1.b   T2.f     T2.b      T3.f      T3.b
+    |         |     |         |         |         |
+     --T1.g--        --T2.g--     .     --T3.g--
     |         |     |         | (dot24) |         |
    T1.e      T1.c   T2.e     T2.c     T3.e      T3.c
-    |         |     |         |        |         |
+    |         |     |         |         |         |
       --T1.d--         --T2.d--          --T3.d--
 
 
-      --H1.a--         --H2.a--
+     --H1.a--        --H2.a--
     |         |     |         |
    H1.f      H1.b   H2.f     H2.b        [battery]
     |         |     |         |
-      --H1.g--         --H2.g--             %%
+     --H1.g--        --H2.g--             %%
     |         |     |         |
    H1.e      H1.c   H2.e     H2.c
     |         |     |         |
-      --H1.d--         --H2.d--
+     --H1.d--        --H2.d--
 
 Step assignments (a,b,c,d,e,f,g order):
   T1 (temp tens) : 4,15,13,1,2,3,14
@@ -85,8 +85,8 @@ Step assignments (a,b,c,d,e,f,g order):
 #define BLE_MODEL_STR		"KCTW1Z"
 #define BLE_MAN_STR			"Tuya"
 
-#define ZCL_BASIC_MFG_NAME     {4,'T','u','y','a'}
-#define ZCL_BASIC_MODEL_ID	   {8,'K','C','T','W','1','Z','-','z'}
+#define ZCL_BASIC_MFG_NAME     {4,'T','u','y','a'} // Tuya
+#define ZCL_BASIC_MODEL_ID	   {8,'K','C','T','W','1','Z','-','z'} // KCTW1Z-z
 
 #define USE_BATTERY 	BATTERY_CR2032
 

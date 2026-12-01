@@ -23,10 +23,15 @@
 #define OTA2_FADDR 				0x020000
 #define BIG_OTA1_FADDR 			0x000000 // Big OTA1
 #define BIG_OTA2_FADDR 			0x040000 // Big OTA2
-#define ZIGBEE_BOOT_OTA_FADDR	0x008000
+#define ZIGBEE_BOOT_OTA1_FADDR	0x008000 // Tuya Boot
+//#define ZIGBEE_BOOT_OTA2_FADDR	0x009000 // Tuya Boot
+//#define ZIGBEE_BOOT_OTA3_FADDR	0x010000 // Tuya Boot
 #define ZIGBEE_MAC_FADDR		0x0ff000
 #define BIN_SIZE_MAX_OTA		0x036000
 #define BLE_MAC_FADDR			0x076000
+
+#define TEST_CONST_FLASH		0x33CC55AA
+static volatile const u32 flag_addr_ok = TEST_CONST_FLASH;
 
 /* Reformat low OTA to big OTA, Zigbee BootLoader to Zigbee no BootLoader */
 
@@ -34,23 +39,15 @@ _attribute_ram_code_
 void tuya_zigbee_ota(void) {
 	u32 id = ID_BOOTABLE;
 	u32 size;
-	u32 faddrr = ZIGBEE_BOOT_OTA_FADDR;	// 0x008000
+	u32 faddrr = ZIGBEE_BOOT_OTA1_FADDR - FLASH_SECTOR_SIZE;	// 0x008000-0x001000
 	u32 faddrw = BIG_OTA1_FADDR;	// 0x000000
 	u32 buf_blk[64];	// max 256 bytes
 	flash_write_status(0, 0); // flash_unlock();
-	// search for start firmware address 0x008000 or 0x009000 or 0x010000 or 0x020000 ?
-	flash_read_page(faddrr, 12, (unsigned char *) &buf_blk);
-	if(buf_blk[2] != id) { // 0x008000 != bootable?
+	// search for start firmware address 0x008000, 0x009000, ..., 0x020000
+	do {
 		faddrr += FLASH_SECTOR_SIZE;
-		flash_read_page(faddrr, 12, (unsigned char *) &buf_blk);
-		if(buf_blk[2] != id) { //0x009000 != bootable?
-			faddrr += FLASH_SECTOR_SIZE;
-			flash_read_page(faddrr, 12, (unsigned char *) &buf_blk);
-			if(buf_blk[2] != id) { //0x010000 != bootable?
-				faddrr = OTA2_FADDR;
-			}
-		}
-	}
+		flash_read_page(faddrr + 8, 4, (unsigned char *) &buf_blk);
+	} while(buf_blk[0] != id && faddrr < OTA2_FADDR);
 	// Run time: ~3700 ms
 	// faddrr: 0x008000 == bootable || 0x020000 == bootable
 	flash_read_page(faddrr, sizeof(buf_blk), (unsigned char *) &buf_blk);
@@ -126,7 +123,7 @@ int flash_main(void)
 #if USE_BLE_OTA
 		if(!ble_attr.ota_is_working)
 #endif
-		sensors_task(NULL);
+		sensors_task();
 		concurrent_mode_main_loop();
 		task_keys();
 #if PM_ENABLE
@@ -169,9 +166,7 @@ int flash_main(void)
 _attribute_ram_code_
 int main(void) {
 	// Проверка на старт из Tuya boot_loder (старт с 0x20000 не проверяется)
-	if(*(u32 *)(ZIGBEE_BOOT_OTA_FADDR + 8) == ID_BOOTABLE
-		|| *(u32 *)(ZIGBEE_BOOT_OTA_FADDR + FLASH_SECTOR_SIZE + 8) == ID_BOOTABLE
-		|| *(u32 *)(ZIGBEE_BOOT_OTA_FADDR + FLASH_SECTOR_SIZE + FLASH_SECTOR_SIZE + 8) == ID_BOOTABLE) {
+	if(flag_addr_ok != TEST_CONST_FLASH) {
 		// clock_init(SYS_CLK_24M_Crystal);
 		tuya_zigbee_ota();
 	}

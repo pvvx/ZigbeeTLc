@@ -327,8 +327,7 @@ extern u8 blt_state;
 /**********************************************************************
  * FUNCTIONS
  */
-s32 sensors_task(void *arg) {
-	(void) arg;
+void sensors_task(void) {
 #if USE_SENSOR_TH
 	if(sensor_ht.read_callback)
 		sensor_ht.read_callback();
@@ -347,7 +346,6 @@ s32 sensors_task(void *arg) {
 #ifdef USE_EPD
 	task_lcd();
 #endif
-	return 0;
 }
 
 #if !USE_BLE
@@ -359,7 +357,7 @@ s32 sensors_task(void *arg) {
 
 /* Clears the handle before the timer is deleted: the timer slot can be reused */
 s32 sensors_timer_cb(void *arg) {
-	sensors_task(arg);
+	sensors_task();
 	if(zb_isDeviceJoinedNwk() && !g_sensorAppCtx.linkDown) {
 		g_sensorAppCtx.timerTaskEvt = NULL;
 		return -1; // delete timer
@@ -375,7 +373,7 @@ void app_task(void)
 {
 	u16 rep_uptime_sec;
 #if !USE_BLE
-	sensors_task(NULL);
+	sensors_task();
 	task_keys();
 #endif
 #if (DEV_SERVICES & SERVICE_PIR)
@@ -391,15 +389,11 @@ void app_task(void)
 					update_lcd();
 				}
 			}
-#ifdef USE_BLINK_LED
+#endif // USE_DISPLAY
+#if USE_BLINK_LED
 			if(!g_sensorAppCtx.timerLedEvt)
 				light_off();
 #endif // USE_BLINK_LED
-
-#else // !USE_DISPLAY
-			if(!g_sensorAppCtx.timerLedEvt)
-				light_off();
-#endif // USE_DISPLAY
 #if USE_RETRY_ONOFF
 			taskRetryOnOff();
 #endif
@@ -422,15 +416,11 @@ void app_task(void)
 					update_lcd();
 				}
 			}
-#ifdef USE_BLINK_LED
-			if(!g_sensorAppCtx.timerLedEvt)
-				light_blink_start(1, 50, 10000);
-#endif // USE_BLINK_LED
-#else // !USE_DISPLAY
-			if(!g_sensorAppCtx.timerLedEvt)
-				light_blink_start(1, 50, 10000);
-			//gpio_write(GPIO_LED, LED_ON); // - не включать PIN_PULLUP/PULLDOWN !
 #endif // USE_DISPLAY
+#if USE_BLINK_LED
+			if(!g_sensorAppCtx.timerLedEvt)
+				light_blink_start(1, 50, 15000);
+#endif // USE_BLINK_LED
 		}
 #if PM_ENABLE
 #ifdef USE_EPD

@@ -384,8 +384,9 @@ void zb_bdbCommissioningCb(u8 status, void *arg){
 			g_sensorAppCtx.linkDown = 0;
 			rj_step = 0;
 			app_saveNwkChannel();
-
+#if USE_BLINK_LED
 			light_blink_start(10, 500, 500);
+#endif
 			//zb_setPollRate(POLL_RATE * 3);
 #if USE_UPDATE_POLLRATE
 			up_PollRate(32768); // 32 sec

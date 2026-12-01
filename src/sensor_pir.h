@@ -10,6 +10,6 @@
 
 
 void task_pir(void);
-
+void zcl_occupanceConfig_save(int init);
 
 #endif /* _SENSOR_PIR_H_ */

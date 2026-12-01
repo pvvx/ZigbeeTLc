@@ -127,7 +127,7 @@
 #include "board_zyzth02pro.h"
 #elif BOARD == BOARD_ZG_227Z
 #include "board_zg_227z.h"
-#elif BOARD == BOARD_TS0202_PIR1
+#elif (BOARD == BOARD_TS0202_PIR1) || (BOARD == BOARD_TS0202_PIR2) || (BOARD == BOARD_TS0202_PIR3)
 #include "board_ts202.h"
 #elif BOARD == BOARD_MJWSD06MMC
 #include "board_mjwsd06mmc.h"
@@ -163,7 +163,6 @@
 #else
 #error "Define BOARD!"
 #endif
-
 
 #ifndef USE_TRIGGER
 #define USE_TRIGGER				0 // develop

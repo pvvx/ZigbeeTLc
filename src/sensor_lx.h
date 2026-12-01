@@ -70,6 +70,5 @@ int read_illumi_sensor(void);
 
 void zcl_illuminanceLevel_save(int init);
 void zcl_illuminanceConfig_save(int init);
-void zcl_occupanceConfig_save(int init);
 
 #endif /* _SENSOR_LX_H_ */

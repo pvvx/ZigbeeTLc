@@ -60,6 +60,12 @@ start /wait node scripts/add.js ../bin/%%a %BASE_URL%
 copy /Y index.json ..\bin\zyzth03p_tuya2z.json
 
 echo [] > index.json
+for %%a in (../bin/1141-d3a3-88993001-TS202PIR1*.zigbee) do (
+start /wait node scripts/add.js ../bin/%%a %BASE_URL%
+)
+copy /Y index.json ..\bin\ts202pir1_tuya2z.json
+
+echo [] > index.json
 for %%a in (../bin/1286-0203-20973001-*.zigbee) do (
 start /wait node scripts/add.js ../bin/%%a %BASE_URL%
 )
@@ -86,4 +92,5 @@ copy /Y index.json ..\bin\zty0201_tuya2z.json
 
 del *.zigbee
 del index.json
+
 @exit

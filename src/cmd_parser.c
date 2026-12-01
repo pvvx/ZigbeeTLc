@@ -1,4 +1,5 @@
 #include "tl_common.h"
+#if USE_BLE
 #include "app_main.h"
 #include "stack/ble/ble.h"
 #include "ble_cfg.h"
@@ -161,3 +162,5 @@ int cmd_parser(void * p) {
 	}
 	return 0;
 }
+
+#endif // USE_BLE

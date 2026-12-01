@@ -348,7 +348,7 @@ void up_PollRate(u32 period_ms);
 #endif
 
 void scan_task(void);
-s32 sensors_task(void *arg);
+void sensors_task(void);
 #if !USE_BLE
 s32 sensors_timer_cb(void *arg);
 #endif

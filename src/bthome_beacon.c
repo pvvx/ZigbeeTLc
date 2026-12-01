@@ -6,6 +6,7 @@
  */
 
 #include "tl_common.h"
+#if USE_BLE
 #include "ble_cfg.h" // 8258/gap/gap.h"
 #include "stack/ble/ble.h" // 8258/gap/gap.h"
 #include "app_main.h"
@@ -111,5 +112,4 @@ int app_advertise_prepare_handler(rf_packet_adv_t * p)	{
 	return 1;		// = 1 ready to send ADV packet, = 0 not send ADV
 }
 
-
-
+#endif // USE_BLE

@@ -22,6 +22,7 @@
  *******************************************************************************************************/
 
 #include "tl_common.h"
+#if USE_BLE
 #include "lcd.h"
 #include "zb_common.h"
 #include "stack/ble/ble.h"
@@ -274,3 +275,5 @@ void startAdvTime(u8 count, u16 interval) {
 	}
 
 }
+
+#endif // USE_BLE
