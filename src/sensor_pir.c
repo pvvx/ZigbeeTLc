@@ -137,14 +137,20 @@ void task_pir(void) {
 			if(radar_on != current_radar || pir_on != current_pir) {
 				u8 occ = zcl_occupAttr.occupancy & ~0x06;
 				if(pir_on) occ |= 0x01 | 0x02;
-				if(radar_on)
-					occ |= 0x01 | 0x04;
-				// Re-arm hold timer while presence is maintained (radar off: when the PIR goes quiet)
-				if(radar_on || (!zcl_occupAttr.radar_en && !pir_on)) {
+				if(radar_on) occ |= 0x01 | 0x04;
+				/* Re-arm the hold timer when the radar sees presence, and again when the last detector goes quiet:
+				 * occupancy then ends 'delay' s after the last presence (the timer callback repeats every 'delay' s
+				 * while presence lasts, so without this it ended 0..delay s after it, or delay..2 x delay s after the
+				 * last radar detection). */
+				if(radar_on || (!pir_on && (current_radar || current_pir))) {
 					if(zcl_occupAttr.timerEvt) {
 						TL_ZB_TIMER_CANCEL(&zcl_occupAttr.timerEvt);
 					}
-					zcl_occupAttr.timerEvt = TL_ZB_TIMER_SCHEDULE(occupancyTimerCb, NULL, zcl_occupAttr.delay * 1000);
+					/* The radar was the last detector and its OUT fell: its own hold (AT+HOLD = delay) has already
+					 * covered 'delay' s since its last detection, so end occupancy now (1 s timer: the callback checks
+					 * again). Not while it is being restarted: OUT is low then without a real absence. */
+					u32 t = (current_radar && !current_pir && !radar_on && !rc2417_busy())? 1000 : zcl_occupAttr.delay * 1000;
+					zcl_occupAttr.timerEvt = TL_ZB_TIMER_SCHEDULE(occupancyTimerCb, NULL, t);
 				}
 				if(zcl_occupAttr.occupancy != occ) {
 					zcl_occupAttr.occupancy = occ;
