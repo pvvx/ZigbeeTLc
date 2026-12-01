@@ -12,5 +12,6 @@ void rc2417_go_sleep(void);
 u8 rc2417_read_out(void);
 u8 rc2417_is_powered(void);
 void rc2417_set_cfg(void);
+void rc2417_set_enable(void);
 
 #endif // _SENSOR_RC2417_H_

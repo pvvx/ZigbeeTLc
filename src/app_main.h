@@ -194,6 +194,7 @@ typedef struct {
 	u8 zone3_m_thres;
 	u8 zone3_s_thres;
 	u8 trith;
+	u8 radar_en;		// 0 = PIR only, radar never powered
 #endif
 } zcl_occupancyAttr_t;
 
@@ -209,6 +210,7 @@ typedef struct {
 	u8 zone3_m_thres;
 	u8 zone3_s_thres;
 	u8 trith;
+	u8 radar_en;		// added later: must stay the last field (NV fallback to the old length)
 #endif
 } zcl_occupancy_save_t;
 #endif

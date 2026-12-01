@@ -76,6 +76,7 @@
 #define DEF_RC2417_ZONE3_M_THRES	10	// Zone 3 (5-10m) Motion threshold (0..99)
 #define DEF_RC2417_ZONE3_S_THRES	4	// Zone 3 (5-10m) Still threshold (0..99)
 #define DEF_RC2417_TRITH			1	// Consecutive trigger scans (1..10) - 1 for instant response
+#define DEF_RC2417_ENABLE			1	// Radar on; 0 = PIR only, the radar is never powered
 
 #define GPIO_PIR			GPIO_PD4
 #define PIR_ON				1

@@ -127,16 +127,17 @@ void task_pir(void) {
 			}
 		}
 #if USE_SENSOR_RC2417
-		if(rc2417_is_powered()) {
+		if(rc2417_is_powered() || !zcl_occupAttr.radar_en) {	// radar off: the same for the PIR alone
 			u8 radar_on = rc2417_read_out();
 			u8 current_radar = (zcl_occupAttr.occupancy & 0x04) ? 1 : 0;
 			u8 current_pir = (zcl_occupAttr.occupancy & 0x02) ? 1 : 0;
 			if(radar_on != current_radar || pir_on != current_pir) {
 				u8 occ = zcl_occupAttr.occupancy & ~0x06;
 				if(pir_on) occ |= 0x01 | 0x02;
-				if(radar_on) {
+				if(radar_on)
 					occ |= 0x01 | 0x04;
-					// Re-arm hold timer while presence is maintained
+				// Re-arm hold timer while presence is maintained (radar off: when the PIR goes quiet)
+				if(radar_on || (!zcl_occupAttr.radar_en && !pir_on)) {
 					if(zcl_occupAttr.timerEvt) {
 						TL_ZB_TIMER_CANCEL(&zcl_occupAttr.timerEvt);
 					}
