@@ -29,7 +29,8 @@ static s32 occupancyTimerCb(void *arg) {
 #if USE_SENSOR_RC2417
 	u8 pir_on = gpio_read(GPIO_PIR)? PIR_ON : !PIR_ON;
 	u8 radar_on = rc2417_read_out();
-	if(radar_on || pir_on) {
+	/* A radar being configured or power-cycled reads 0 on OUT: that is no absence. */
+	if(radar_on || pir_on || rc2417_busy()) {
 		// occupancy maintained by mmWave radar or PIR
 		u8 occ = 0x01; // Bit 0: overall occupied
 		if(pir_on) occ |= 0x02; // Bit 1: PIR
