@@ -10,7 +10,7 @@ from zha.units import PERCENTAGE, LIGHT_LUX
 import zigpy.types as t
 from zigpy.zcl import ClusterType
 from zigpy.zcl.clusters.hvac import ScheduleProgrammingVisibility, TemperatureDisplayMode, UserInterface, Dehumidification
-from zigpy.zcl.clusters.measurement import IlluminanceLevelSensing, LevelStatus
+from zigpy.zcl.clusters.measurement import IlluminanceLevelSensing, LevelStatus, OccupancySensing
 from zigpy.zcl.foundation import ZCLAttributeDef, ZCL_REPORTING_STATUS_ATTR
 
 class Display(t.enum8):
@@ -549,10 +549,21 @@ class CustomIlluminanceLevelSensing(CustomCluster, IlluminanceLevelSensing):
 	)
 	.add_to_registry()
 )
-(
+class CustomOccupancySensing(CustomCluster, OccupancySensing):
+	"""Occupancy Sensing Cluster with the radar switch of the ZG-204ZS (RC2417)."""
+
+	class AttributeDefs(OccupancySensing.AttributeDefs):
+		# 1 - radar on (default), 0 - PIR only: the radar is never powered
+		radar_enable = ZCLAttributeDef(
+			id=0x5108,
+			type=t.Bool,
+			access="rw",
+			is_manufacturer_specific=True,
+		)
+
+zg204zv_quirk = (
 	QuirkBuilder("Sonoff", "ZG-204ZV1-z")
 	.applies_to("Sonoff", "ZG-204ZV2-z")
-	.applies_to("Sonoff", "ZG-204ZS-z")
 	.replaces(CustomIlluminanceLevelSensing, endpoint_id=1)
 	.sensor(
 		IlluminanceLevelSensing.AttributeDefs.level_status.name,
@@ -621,8 +632,20 @@ class CustomIlluminanceLevelSensing(CustomCluster, IlluminanceLevelSensing):
 		fallback_name="Measurement interval",
 		mode="box",
 	)
+)
+(
+	zg204zv_quirk.clone()
+	.applies_to("Sonoff", "ZG-204ZS-z")
+	.replaces(CustomOccupancySensing, endpoint_id=1)
+	.switch(
+		CustomOccupancySensing.AttributeDefs.radar_enable.name,
+		CustomOccupancySensing.cluster_id,
+		translation_key="radar_enable",
+		fallback_name="Radar enabled",
+	)
 	.add_to_registry()
 )
+zg204zv_quirk.add_to_registry()
 (
 	QuirkBuilder("HOBEIAN", "ZG-223Z-z")
 	.removes(CustomUserInterfaceCluster.cluster_id, cluster_type=ClusterType.Client)

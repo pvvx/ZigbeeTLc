@@ -138,6 +138,8 @@ void rc2417_set_cfg(void) {
 }
 
 void rc2417_wake_and_start(void) {
+	if(!zcl_occupAttr.radar_en)	// radar off: PIR only
+		return;
 	if(!s_rc2417_powered) {
 		rc2417_power_on_hw();
 		rc2417_set_cfg();
@@ -157,6 +159,22 @@ void rc2417_go_sleep(void) {
 #if PM_ENABLE
 		cpu_set_gpio_wakeup(RC2417_OUT_PIN, 0, 0);
 #endif
+	}
+}
+
+/* Radar enable attribute written */
+void rc2417_set_enable(void) {
+	if(zcl_occupAttr.radar_en) {
+		if(s_rc2417_powered)	// already on: send the current settings
+			rc2417_set_cfg();
+		else if(zcl_occupAttr.timerEvt)	// occupied: radar on at once
+			rc2417_wake_and_start();
+	} else {
+		rc2417_go_sleep();
+		if(zcl_occupAttr.occupancy & 0x04) {
+			zcl_occupAttr.occupancy &= ~0x04; // occupancy ends with the hold timer
+			g_sensorAppCtx.reportFlg = FLG_CHECK_REPORT; // check report table
+		}
 	}
 }
 
