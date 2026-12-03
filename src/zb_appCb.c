@@ -130,7 +130,13 @@ static const u32 rejoinBackoffTbl[] = {
 static u8 rj_step;
 static u8 rj_chan; // network channel, 0 - unknown
 #if !USE_BLE
-static bool rj_secMode = REJOIN_SECURITY;
+/* Secured rejoins, plus a TC (unsecured) rejoin on attempts 1, 5, 9, ... and once
+ * after BAD_KEY_SEQUENCE_NUMBER. Alternating on every attempt made half the attempts
+ * unsecured; ZHA/EmberZNet deny those outside permit-join. The TC slot is not the
+ * full channel mask slot (3, 7, ...), so the full-mask scans stay secured (a missed
+ * channel change), and after a button press the TC attempt comes ~60 s later, inside
+ * a permit-join window (a missed network key switch). */
+static bool rj_tcRejoin;	// next attempt: TC rejoin, even while joined (missed key switch)
 #endif
 
 static void app_saveNwkChannel(void) {
@@ -152,10 +158,23 @@ static s32 sensorDevice_rejoinBackoff(void *arg){
         return -1;
     }
 
+    /* Joined again with the link up (by any path): stop. Each zb_rejoinReq clears the
+     * stack's joined flag, so a failed attempt keeps this timer running. */
+    if (zb_isDeviceJoinedNwk() && !g_sensorAppCtx.linkDown
 #if !USE_BLE
-    sws_printf("rejoinBackoff(%d,%d)\n", rj_secMode, rj_step);
-    zb_rejoinSecModeSet(rj_secMode);
-    rj_secMode = !rj_secMode;
+	&& !rj_tcRejoin
+#endif
+	) {
+	g_sensorAppCtx.timerRejoinBackoffEvt = NULL;
+	rj_step = 0;
+	return -1;
+    }
+
+#if !USE_BLE
+    bool secure = !rj_tcRejoin && (rj_step & 3) != 1;
+    rj_tcRejoin = 0;
+    sws_printf("rejoinBackoff(%d,%d)\n", secure, rj_step);
+    zb_rejoinSecModeSet(secure ? REJOIN_SECURITY : REJOIN_INSECURITY);
 #else
     sws_printf("rejoinBackoff()\n");
 #endif
@@ -383,6 +402,9 @@ void zb_bdbCommissioningCb(u8 status, void *arg){
 			g_sensorAppCtx.rejoin_cnt = REJOIN_FAILURE_COUNT;
 			g_sensorAppCtx.linkDown = 0;
 			rj_step = 0;
+#if !USE_BLE
+			rj_tcRejoin = 0;
+#endif
 			app_saveNwkChannel();
 #if USE_BLINK_LED
 			light_blink_start(10, 500, 500);
@@ -595,7 +617,7 @@ void sensorDevice_nwkStatusIndHandler(zdo_nwk_status_ind_t *pNwkStatusInd)
             sws_printf("curFC = %d, rcvFC = %d, failCnt = %d\n", nbe->incomingFrameCnt, nbe->receivedFrameCnt, nbe->frameCounterFailCnt);
         }
     } else if (pNwkStatusInd->status == NWK_COMMAND_STATUS_BAD_KEY_SEQUENCE_NUMBER) {
-        rj_secMode = REJOIN_INSECURITY;
+        rj_tcRejoin = 1;
         app_rejoinSchedule(1000);
     }
 }

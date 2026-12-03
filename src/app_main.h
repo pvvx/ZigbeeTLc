@@ -41,7 +41,12 @@ typedef struct{
 
 	u8  reportFlg;
 
-	u8  linkDown;	// =1: network lost, rejoin in progress
+	/* The build uses -fpack-struct: keep the ev_timer_event_t handles below at
+	 * 4-aligned offsets (0x1c..), checked at build time in app_main.c.
+	 * TL_ZB_TIMER_CANCEL() passes &handle to the SDK, whose ev_timer_taskCancel()
+	 * reads and clears it with 32-bit loads/stores. A u8 placed here (linkDown, 9e97c26)
+	 * put them at odd addresses, and the rejoin back-off timer then survived the
+	 * cancel on BDB success. */
 #if	!USE_BLE
 	ev_timer_event_t *timerTaskEvt;
 #endif
@@ -53,8 +58,9 @@ typedef struct{
 	ev_timer_event_t *timerIdentifyEvt;
 #endif
 	u16	rejoin_cnt; // startup counter
+	u8  linkDown;	// =1: network lost, rejoin in progress
 	app_linkKey_info_t tcLinkKey;
-} app_ctx_t;
+} __attribute__((aligned(4))) app_ctx_t;
 
 // g_sensorAppCtx.reportFlg:
 #define FLG_CHECK_REPORT		0x01	// check report table
