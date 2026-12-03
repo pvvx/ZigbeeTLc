@@ -9,11 +9,15 @@
 
 #include "version_cfg.h"
 
-#if (BOARD == BOARD_ZG204ZL)
+#if (BOARD == BOARD_ZG204ZL) || (BOARD == BOARD_ZG204Z)
 
 //#define SWS_PRINTF_MODE	1
 
+#if (BOARD == BOARD_ZG204ZL)
 #define DEV_SERVICES (SERVICE_ZIGBEE | SERVICE_OTA | SERVICE_PIR | SERVICE_ILLUMI | SERVICE_LED)
+#else
+#define DEV_SERVICES (SERVICE_ZIGBEE | SERVICE_OTA | SERVICE_PIR | SERVICE_LED)
+#endif
 
 /* https://pvvx.github.io/ZG-204ZL-3.0/
 
@@ -27,13 +31,23 @@ GPIO_PC4 - illuminance Sensor
 GPIO_PD3 - illuminance Sensor Power
 GPIO_PD4 - PIR
 GPIO_PD7 - LED to +Vbat
+
+BOARD_ZG204Z: HOBEIAN ZG-204Z (PIR only), PCB "ZG-204ZL-3.0" without the illuminance sensor:
+ GPIO_PC4 - resistor to GND, not used
+ GPIO_PD3 - not used
+ Stock: "HOBEIAN" "ZG-204Z", OTA 0x1286 0x0203 0x20013001
+ SWS pads: VCC (square), GND, SWS
 */
 
-#define BLE_MODEL_STR		"ZG-204ZL"
 #define BLE_MAN_STR			"Sonoff"
-
 #define ZCL_BASIC_MFG_NAME     {6,'S','o','n','o','f','f'} // Sonoff
+#if (BOARD == BOARD_ZG204ZL)
+#define BLE_MODEL_STR		"ZG-204ZL"
 #define ZCL_BASIC_MODEL_ID	   {10,'Z','G','-','2','0','4','Z','L','-','z'} // ZG-204ZL-z
+#else // (BOARD == BOARD_ZG204Z)
+#define BLE_MODEL_STR		"ZG-204Z"
+#define ZCL_BASIC_MODEL_ID	   {9,'Z','G','-','2','0','4','Z','-','z'} // ZG-204Z-z
+#endif
 
 // Battery & RF Power
 #define USE_BATTERY 	BATTERY_CR2450
@@ -75,6 +89,8 @@ GPIO_PD7 - LED to +Vbat
 #define PD4_INPUT_ENABLE	1
 //#define PULL_WAKEUP_SRC_PD4	PM_PIN_PULLDOWN_100K
 
+#if (BOARD == BOARD_ZG204ZL)
+
 // illuminance sensor
 #define USE_SENSOR_LX		1 // =1 - ADC = Ur, =2 - ADC = Us, =3 ZG-223Z
 #define GPIO_ADC_PULL		PM_PIN_PULLUP_10K
@@ -96,6 +112,23 @@ GPIO_PD7 - LED to +Vbat
 #define PD3_INPUT_ENABLE	1
 #define PD3_FUNC			AS_GPIO
 
+#else // (BOARD == BOARD_ZG204Z)
+
+#define READ_SENSOR_TIMER_SEC 		240 // default, second
+#define READ_SENSOR_TIMER_MAX_SEC 	240 // second
+
+// GPIO_PC4, GPIO_PD3 - illuminance sensor not installed
+#define PC4_FUNC			AS_GPIO
+#define PC4_OUTPUT_ENABLE	0
+#define PC4_INPUT_ENABLE	0
+#define PD3_FUNC			AS_GPIO
+#define PD3_OUTPUT_ENABLE	0
+#define PD3_INPUT_ENABLE	0
+
+#define init_sensor()
+
+#endif // (BOARD == BOARD_ZG204ZL)
+
 // VBAT
 #define SHL_ADC_VBAT		C5P // see in adc.h ADC_InputPchTypeDef
 #define GPIO_VBAT			GPIO_PC5 // missing pin on case TLSR8251F512ET24
@@ -115,5 +148,5 @@ GPIO_PD7 - LED to +Vbat
 #endif
 
 
-#endif // (BOARD == BOARD_ZG204ZL)
+#endif // (BOARD == BOARD_ZG204ZL) || (BOARD == BOARD_ZG204Z)
 #endif // _BOARD_ZG204ZL_H_

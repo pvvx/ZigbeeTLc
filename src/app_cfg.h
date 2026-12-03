@@ -143,7 +143,7 @@
 #include "board_zbeacon2_th01_shtc3.h"
 #elif BOARD == BOARD_RSH_HS03
 #include "board_rsh_hs03.h"
-#elif BOARD == BOARD_ZG204ZL
+#elif (BOARD == BOARD_ZG204ZL) || (BOARD == BOARD_ZG204Z)
 #include "board_zg204zl.h"
 #elif (BOARD == BOARD_ZG204ZV || BOARD == BOARD_ZG204ZV1 || BOARD == BOARD_ZG204ZV2 || BOARD == BOARD_ZG204ZV2_TH)
 #include "board_zg204zv.h"
