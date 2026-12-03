@@ -1,0 +1,379 @@
+[
+    {
+        "fileVersion": 1650689,
+        "fileSize": 166370,
+        "manufacturerCode": 4417,
+        "imageType": 513,
+        "sha512": "d4392d0b863cdb707b70c4eb6930051b16f97207a3ff45178d24e2c12b76294a04c01caa3895ad478ec7ac92723456e32da7457f08116c37878ebd3772fcb11f",
+        "otaHeaderString": "MiaoMiaoCe:MHO-C401-z",
+        "modelId": "MHO-C401-z",
+        "manufacturerName": [
+            "MiaoMiaoCe"
+        ],
+        "url": "https://github.com/pvvx/ZigbeeTLc/raw/refs/heads/master/bin_zb/1141-0201-00193001-ZMHOC401.zigbee"
+    },
+    {
+        "fileVersion": 1650689,
+        "fileSize": 166706,
+        "manufacturerCode": 4417,
+        "imageType": 514,
+        "sha512": "49b851c762f237b96e71214e40964729db948034824ff7ed207862f4c5312889d0d8324b3e0c3fa036f93f39c11b6a0919d602f4e73e53bdef0109b776b4ed44",
+        "otaHeaderString": "Qingping:CGG1-z",
+        "modelId": "CGG1-z",
+        "manufacturerName": [
+            "Qingping"
+        ],
+        "url": "https://github.com/pvvx/ZigbeeTLc/raw/refs/heads/master/bin_zb/1141-0202-00193001-ZCGG1.zigbee"
+    },
+    {
+        "fileVersion": 1650689,
+        "fileSize": 165650,
+        "manufacturerCode": 4417,
+        "imageType": 518,
+        "sha512": "dd37b0146dd6bdc25bc46cebf375d5e5d7d1abda27b5509e5e6862773e92f0304133233eb63a86b692fee47458f8124a03b527c259088369262cc5818a1eb329",
+        "otaHeaderString": "Qingping:CGDK2-z",
+        "modelId": "CGDK2-z",
+        "manufacturerName": [
+            "Qingping"
+        ],
+        "url": "https://github.com/pvvx/ZigbeeTLc/raw/refs/heads/master/bin_zb/1141-0206-00193001-ZCGDK2.zigbee"
+    },
+    {
+        "fileVersion": 1650689,
+        "fileSize": 166130,
+        "manufacturerCode": 4417,
+        "imageType": 519,
+        "sha512": "a07935abc9d0c20a75c350ae1be7eedf0fb2bd7d5bdcaae39c61d912a88ed35134ba5f6a82cf1c8c0c267627aff4b30f66cdf98193a37d9234457e176bd0c4a5",
+        "otaHeaderString": "Qingping:CGG1N-z",
+        "modelId": "CGG1N-z",
+        "manufacturerName": [
+            "Qingping"
+        ],
+        "url": "https://github.com/pvvx/ZigbeeTLc/raw/refs/heads/master/bin_zb/1141-0207-00193001-ZCGG1N.zigbee"
+    },
+    {
+        "fileVersion": 1650689,
+        "fileSize": 165762,
+        "manufacturerCode": 4417,
+        "imageType": 520,
+        "sha512": "56516c0f03cdd2a63bfdeedd35039f8d63da2303142d976b9670c05b8bcb70d72a0c790b103ecec34bc74e30b24b284266de1f5d6032ccb1587e7edd3342f5da",
+        "otaHeaderString": "MiaoMiaoCe:MHO-C401N-z",
+        "modelId": "MHO-C401N-z",
+        "manufacturerName": [
+            "MiaoMiaoCe"
+        ],
+        "url": "https://github.com/pvvx/ZigbeeTLc/raw/refs/heads/master/bin_zb/1141-0208-00193001-ZMHOC401N.zigbee"
+    },
+    {
+        "fileVersion": 1650689,
+        "fileSize": 166034,
+        "manufacturerCode": 4417,
+        "imageType": 522,
+        "sha512": "3aff6e585216330d10ab7f06dd0d9a0b3710ea33445e0a51c2d91ec3d623d933793d23b1341b280d3277c7cbad5ab7fda89a2c6fccb70d45c309407b5fde16c3",
+        "otaHeaderString": "Xiaomi:LYWSD03MMC-z",
+        "modelId": "LYWSD03MMC-z",
+        "manufacturerName": [
+            "Xiaomi"
+        ],
+        "url": "https://github.com/pvvx/ZigbeeTLc/raw/refs/heads/master/bin_zb/1141-020a-00193001-Z03MMC.zigbee"
+    },
+    {
+        "fileVersion": 1650689,
+        "fileSize": 164962,
+        "manufacturerCode": 4417,
+        "imageType": 523,
+        "sha512": "84101ef6983cac6a0f5663855c8de905c8f38c79feb923f029f1e9e0338b5759f4cdf5579032aed1e109bef59988b8ad6aa9d38035c48e6411c4fefcc0d739ad",
+        "otaHeaderString": "MiaoMiaoCe:MHO-C122-z",
+        "modelId": "MHO-C122-z",
+        "manufacturerName": [
+            "MiaoMiaoCe"
+        ],
+        "url": "https://github.com/pvvx/ZigbeeTLc/raw/refs/heads/master/bin_zb/1141-020b-00193001-ZMHOC122.zigbee"
+    },
+    {
+        "fileVersion": 1650689,
+        "fileSize": 164178,
+        "manufacturerCode": 4417,
+        "imageType": 525,
+        "sha512": "b4d351184dfae7bdf497cce0d85577308baabc57e128a9812a9f5d4c95b54f1ee17578a3eebf278145e0453b8c4ac72c4cfedaf7980520573ed57e437abe397d",
+        "otaHeaderString": "Xiaomi:MJWSD06MMC-z",
+        "modelId": "MJWSD06MMC-z",
+        "manufacturerName": [
+            "Xiaomi"
+        ],
+        "url": "https://github.com/pvvx/ZigbeeTLc/raw/refs/heads/master/bin_zb/1141-020d-00193001-Z06MMC.zigbee"
+    },
+    {
+        "fileVersion": 1650689,
+        "fileSize": 164674,
+        "manufacturerCode": 4417,
+        "imageType": 529,
+        "sha512": "466bb47590cc7c84869c36839ecf9ca894ffcb7ea7c32bee6f07201eadeef424cae56cd099df2629057b8e1478533cd6908e5f5277cb023516a56b6ea2d1c5eb",
+        "otaHeaderString": "Tuya:TS0201-z",
+        "modelId": "TS0201-z",
+        "manufacturerName": [
+            "Tuya"
+        ],
+        "url": "https://github.com/pvvx/ZigbeeTLc/raw/refs/heads/master/bin_zb/1141-0211-00193001-ZTS0201Z3000.zigbee"
+    },
+    {
+        "fileVersion": 1650689,
+        "fileSize": 163826,
+        "manufacturerCode": 4417,
+        "imageType": 534,
+        "sha512": "75db760f8780f7019675ad80c52e362537385a9a0e5809369c38205e9a6b20267dbcb79d3aa40104cc8dbe519f6830bc3cde83754ac73b34f766fdf512167b47",
+        "otaHeaderString": "Tuya:TH03Z-z",
+        "modelId": "TH03Z-z",
+        "manufacturerName": [
+            "Tuya"
+        ],
+        "url": "https://github.com/pvvx/ZigbeeTLc/raw/refs/heads/master/bin_zb/1141-0216-00193001-ZTH03Z.zigbee"
+    },
+    {
+        "fileVersion": 1650689,
+        "fileSize": 164370,
+        "manufacturerCode": 4417,
+        "imageType": 539,
+        "sha512": "74fe1c19ef166a42acf547b38bf1b58eb4e8426b233f4e8bdac239fb9eccf27aa188ede8ff6f0ca6213533ada83ac7ddc94d2c7de93eb5931afbfb0f6e4a9495",
+        "otaHeaderString": "Tuya:ZTH01-z",
+        "modelId": "ZTH01-z",
+        "manufacturerName": [
+            "Tuya"
+        ],
+        "url": "https://github.com/pvvx/ZigbeeTLc/raw/refs/heads/master/bin_zb/1141-021b-00193001-ZTH01Z.zigbee"
+    },
+    {
+        "fileVersion": 1650689,
+        "fileSize": 164370,
+        "manufacturerCode": 4417,
+        "imageType": 540,
+        "sha512": "2c313108458f2982ee2beb9ce8e4f6101362d6a897c78bdbd75d8c4bb87bcb33d50fb196b8c25624fdad769a623698ecc7d6a7c913939fa02e34102078fb52f3",
+        "otaHeaderString": "Tuya:ZTH02-z",
+        "modelId": "ZTH02-z",
+        "manufacturerName": [
+            "Tuya"
+        ],
+        "url": "https://github.com/pvvx/ZigbeeTLc/raw/refs/heads/master/bin_zb/1141-021c-00193001-ZTH02Z.zigbee"
+    },
+    {
+        "fileVersion": 1650689,
+        "fileSize": 167090,
+        "manufacturerCode": 4417,
+        "imageType": 542,
+        "sha512": "095b4c7fba0f51dbf8d234d8a27e73a86d5d41e25e954fd084996242d6ac79865170e95c29d65c74acdbf8d1c0a6e6fbc538a3adda69d7d9d03641648bbfbead",
+        "otaHeaderString": "Sonoff:TH03-z",
+        "modelId": "TH03-z",
+        "manufacturerName": [
+            "Sonoff"
+        ],
+        "url": "https://github.com/pvvx/ZigbeeTLc/raw/refs/heads/master/bin_zb/1141-021e-00193001-TH03Z.zigbee"
+    },
+    {
+        "fileVersion": 1650689,
+        "fileSize": 164914,
+        "manufacturerCode": 4417,
+        "imageType": 543,
+        "sha512": "5a868ad31c0abbb38e911bcde3624888cdae7cfb45abbe4f81953884192d1a77c558ebe64ad05702db7ee06f2c75d5409f3a38afa32f2d690f766a596115e593",
+        "otaHeaderString": "Tuya:LKTMZL02-z",
+        "modelId": "LKTMZL02-z",
+        "manufacturerName": [
+            "Tuya"
+        ],
+        "url": "https://github.com/pvvx/ZigbeeTLc/raw/refs/heads/master/bin_zb/1141-021f-00193001-LKTMZL02Z.zigbee"
+    },
+    {
+        "fileVersion": 1650689,
+        "fileSize": 166674,
+        "manufacturerCode": 4417,
+        "imageType": 545,
+        "sha512": "35b5180dc41c8dbb16ad41c497aed76b68ebd1c3152d99a67c1ce0b424818ab2f32602da78f81f265b54d472e2cd3c5fee5597fe6ab3a365de0dedd2b3635378",
+        "otaHeaderString": "Tuya:TH05-z",
+        "modelId": "TH05-z",
+        "manufacturerName": [
+            "Tuya"
+        ],
+        "url": "https://github.com/pvvx/ZigbeeTLc/raw/refs/heads/master/bin_zb/1141-0221-00193001-ZTH05.zigbee"
+    },
+    {
+        "fileVersion": 1650689,
+        "fileSize": 161058,
+        "manufacturerCode": 4417,
+        "imageType": 549,
+        "sha512": "56fee60c72f1810395e6dedba370b1e75a577fb54bf417e0e1f396c2416c837eb8f274abda25e701b01c7060b8c1815c334893cbf0d49a4950afb060f8a099ca",
+        "otaHeaderString": "Tuya:ZY-ZTH02-z",
+        "modelId": "ZY-ZTH02-z",
+        "manufacturerName": [
+            "Tuya"
+        ],
+        "url": "https://github.com/pvvx/ZigbeeTLc/raw/refs/heads/master/bin_zb/1141-0225-00193001-ZYZTH02.zigbee"
+    },
+    {
+        "fileVersion": 1650689,
+        "fileSize": 162514,
+        "manufacturerCode": 4417,
+        "imageType": 550,
+        "sha512": "7cda0070b3ff6f8e3820791b9e2e244e19bf3fef8a9d34fd0e369a5f6af0d82a96ee5956a36c57f55385a9f1feff9852c1cfbea6e1fc03b54d3df2b7fe697009",
+        "otaHeaderString": "Tuya:ZY-ZTH01-z",
+        "modelId": "ZY-ZTH01-z",
+        "manufacturerName": [
+            "Tuya"
+        ],
+        "url": "https://github.com/pvvx/ZigbeeTLc/raw/refs/heads/master/bin_zb/1141-0226-00193001-ZYZTH01.zigbee"
+    },
+    {
+        "fileVersion": 1650689,
+        "fileSize": 161522,
+        "manufacturerCode": 4417,
+        "imageType": 551,
+        "sha512": "b72f820fdcbcfe2fc24f4363654fb4baebf5192167cda5ef8916cffd5c90a44402ce8e725635dc393cde8533a398a8a07cba7db8a069944b378e647d991a97dd",
+        "otaHeaderString": "Tuya:ZG-227Z-z",
+        "modelId": "ZG-227Z-z",
+        "manufacturerName": [
+            "Tuya"
+        ],
+        "url": "https://github.com/pvvx/ZigbeeTLc/raw/refs/heads/master/bin_zb/1141-0227-00193001-ZG227Z.zigbee"
+    },
+    {
+        "fileVersion": 1650689,
+        "fileSize": 164866,
+        "manufacturerCode": 4417,
+        "imageType": 556,
+        "sha512": "dc72494727dc001a44254768df07db5e7a369b63d3d39de3379cef347c3c9cbeeb1b9929cc6681ca163c3e78860bdd1cc86052d5d99d3a07ba256079e9ecd257",
+        "otaHeaderString": "Sonoff:ZG-303Z-z",
+        "modelId": "ZG-303Z-z",
+        "manufacturerName": [
+            "Sonoff"
+        ],
+        "url": "https://github.com/pvvx/ZigbeeTLc/raw/refs/heads/master/bin_zb/1141-022c-00193001-ZG303Z.zigbee"
+    },
+    {
+        "fileVersion": 1650689,
+        "fileSize": 162258,
+        "manufacturerCode": 4417,
+        "imageType": 557,
+        "sha512": "b2214a01b308a87c9d4320479830af087070c438631cadc551cd07936f3d759d5af1f95911cab5d9aa0bcf607f48d6bb96c3dd38f5a3b8cc4f4cf0370119bd89",
+        "otaHeaderString": "ZBeacon:TH01-z",
+        "modelId": "TH01-z",
+        "manufacturerName": [
+            "ZBeacon"
+        ],
+        "url": "https://github.com/pvvx/ZigbeeTLc/raw/refs/heads/master/bin_zb/1141-022d-00193001-ZBTH01.zigbee"
+    },
+    {
+        "fileVersion": 1650689,
+        "fileSize": 162242,
+        "manufacturerCode": 4417,
+        "imageType": 558,
+        "sha512": "83528d57e8f529762e4807a6ef50712f48140b46f55abf3e4a14e4d3ddca4c92b49abacd7ca30576daa37d38fb31e9c8c2ae054ff479fddc8500382607fa7eba",
+        "otaHeaderString": "ZBeacon:MC-z",
+        "modelId": "MC-z",
+        "manufacturerName": [
+            "ZBeacon"
+        ],
+        "url": "https://github.com/pvvx/ZigbeeTLc/raw/refs/heads/master/bin_zb/1141-022e-00193001-ZB_MC.zigbee"
+    },
+    {
+        "fileVersion": 1650689,
+        "fileSize": 162946,
+        "manufacturerCode": 4417,
+        "imageType": 560,
+        "sha512": "c449efbcada313a1d04bbdb6f65965481056943aec6257e2df6b0631b37e783fa8d5e1abd8fa281e5f73350d5b34504dbfa6edbf2c8608bb92357923c4ab001a",
+        "otaHeaderString": "Tuya:TY0201-z",
+        "modelId": "TY0201-z",
+        "manufacturerName": [
+            "Tuya"
+        ],
+        "url": "https://github.com/pvvx/ZigbeeTLc/raw/refs/heads/master/bin_zb/1141-0230-00193001-ZTY0201.zigbee"
+    },
+    {
+        "fileVersion": 1650689,
+        "fileSize": 161858,
+        "manufacturerCode": 4417,
+        "imageType": 564,
+        "sha512": "21992e8fb167da1d84c4874f185dfd0e54f813564dd4c38f28de8513cb48c07b18823ec9429fe9657c6ebf6b44773560424dd693c4cb828dece9b8a243b05a5a",
+        "otaHeaderString": "Wing:TS0201-z",
+        "modelId": "TS0201-z",
+        "manufacturerName": [
+            "Wing"
+        ],
+        "url": "https://github.com/pvvx/ZigbeeTLc/raw/refs/heads/master/bin_zb/1141-0234-00193001-TS0201W.zigbee"
+    },
+    {
+        "fileVersion": 1650689,
+        "fileSize": 162738,
+        "manufacturerCode": 4417,
+        "imageType": 565,
+        "sha512": "a09fc73af8f29d0c6d75300f440ae710fab9183b0bd80cfb95ca8b954e854d4f03c0eb2f05cdd6dfc76f30ae607559d71b6ccfb799ebe8dd76d4da71150caf98",
+        "otaHeaderString": "HOBEIAN:ZG223Z-z",
+        "modelId": "ZG223Z-z",
+        "manufacturerName": [
+            "HOBEIAN"
+        ],
+        "url": "https://github.com/pvvx/ZigbeeTLc/raw/refs/heads/master/bin_zb/1141-0235-00193001-ZG223Z.zigbee"
+    },
+    {
+        "fileVersion": 1650689,
+        "fileSize": 161698,
+        "manufacturerCode": 4417,
+        "imageType": 567,
+        "sha512": "aaa4f4a3ea5b59530c3411a19cedfff5de206af00a7d71b6dad52e0e6d9a451b2741c5a42f2ce2e1239bfdf866cfa9261322aad3d06091745ee469e76966573f",
+        "otaHeaderString": "Sonoff:ZG-204ZV1-z",
+        "modelId": "ZG-204ZV1-z",
+        "manufacturerName": [
+            "Sonoff"
+        ],
+        "url": "https://github.com/pvvx/ZigbeeTLc/raw/refs/heads/master/bin_zb/1141-0237-00193001-ZG204ZV1.zigbee"
+    },
+    {
+        "fileVersion": 1650689,
+        "fileSize": 163538,
+        "manufacturerCode": 4417,
+        "imageType": 568,
+        "sha512": "ccf17bad18cec174c16f33946ad8896d3538d6de7657bb95f5439151e0f9d50c354e9c8a523784c54d39acddd019fc09bc344f0607a5075a81abbe0896f1cf6b",
+        "otaHeaderString": "Sonoff:ZG-204ZV2-TH-z",
+        "modelId": "ZG-204ZV2-TH-z",
+        "manufacturerName": [
+            "Sonoff"
+        ],
+        "url": "https://github.com/pvvx/ZigbeeTLc/raw/refs/heads/master/bin_zb/1141-0238-00193001-ZG204ZV2-TH.zigbee"
+    },
+    {
+        "fileVersion": 1650689,
+        "fileSize": 161730,
+        "manufacturerCode": 4417,
+        "imageType": 569,
+        "sha512": "584c835e3c079f2ac0d6795b295dfa3f57d79ae500741a12462ab2ab95ff8e45c1f2cf4765bd21c328a123b89e311757bd72254e2ac01846ee538b69b859f07e",
+        "otaHeaderString": "Sonoff:ZG-204ZV2-z",
+        "modelId": "ZG-204ZV2-z",
+        "manufacturerName": [
+            "Sonoff"
+        ],
+        "url": "https://github.com/pvvx/ZigbeeTLc/raw/refs/heads/master/bin_zb/1141-0239-00193001-ZG204ZV2.zigbee"
+    },
+    {
+        "fileVersion": 1650689,
+        "fileSize": 160466,
+        "manufacturerCode": 4417,
+        "imageType": 570,
+        "sha512": "cfe8532ee74072783c7bf653e06c78f9604c70fb4e1f0314587955f02b436f96a72b7aa09304d3d874d965070604fb6125274f4dd6d4d2aba87781a09fd5b2b8",
+        "otaHeaderString": "ZBeacon:TH01-2-z",
+        "modelId": "TH01-2-z",
+        "manufacturerName": [
+            "ZBeacon"
+        ],
+        "url": "https://github.com/pvvx/ZigbeeTLc/raw/refs/heads/master/bin_zb/1141-023a-00193001-ZB2TH01SHTC3.zigbee"
+    },
+    {
+        "fileVersion": 1650689,
+        "fileSize": 162258,
+        "manufacturerCode": 4417,
+        "imageType": 571,
+        "sha512": "cec168b5684d3e9a022d77c6c4f2e69968c00c457b0c817065c18f3efbf4d10726b07b16d33ad9c740e4d5d4ce46a4f5432af1463d4f290e7bb22b76ad7c2dfb",
+        "otaHeaderString": "ZBeacon:TH03-ZBPS-z",
+        "modelId": "TH03-ZBPS-z",
+        "manufacturerName": [
+            "ZBeacon"
+        ],
+        "url": "https://github.com/pvvx/ZigbeeTLc/raw/refs/heads/master/bin_zb/1141-023b-00193001-TH03ZBPS.zigbee"
+    }
+]

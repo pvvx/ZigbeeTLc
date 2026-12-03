@@ -357,7 +357,7 @@ s32 sensorDevice_zclIdentifyTimerCb(void *arg)
 {
 	if(g_zcl_identifyAttrs.identifyTime <= 0){
 		g_sensorAppCtx.timerIdentifyEvt = NULL;
-		return -1;
+		return -1; // delete timer
 	}
 	g_zcl_identifyAttrs.identifyTime--;
 	return 0;
@@ -370,6 +370,8 @@ void sensorDevice_zclIdentifyTimerStop(void)
 	}
 }
 
+#if defined(GPIO_LED) || USE_DISPLAY
+
 /*********************************************************************
  * @fn      sensorDevice_zclIdentifyCmdHandler
  *
@@ -381,10 +383,9 @@ void sensorDevice_zclIdentifyTimerStop(void)
  *
  * @return  None
  */
-void sensorDevice_zclIdentifyCmdHandler(u8 endpoint, u16 srcAddr, u16 identifyTime)
+static void sensorDevice_zclIdentifyCmdHandler(u8 endpoint, u16 srcAddr, u16 identifyTime)
 {
 	g_zcl_identifyAttrs.identifyTime = identifyTime;
-
 	if(identifyTime == 0){
 		sensorDevice_zclIdentifyTimerStop();
 		light_blink_stop();
@@ -405,8 +406,7 @@ void sensorDevice_zclIdentifyCmdHandler(u8 endpoint, u16 srcAddr, u16 identifyTi
  *
  * @return  None
  */
-void sensorDevice_zcltriggerCmdHandler(zcl_triggerEffect_t *pTriggerEffect)
-{
+static void sensorDevice_zcltriggerCmdHandler(zcl_triggerEffect_t *pTriggerEffect) {
 	u8 effectId = pTriggerEffect->effectId;
 	//u8 effectVariant = pTriggerEffect->effectVariant;
 
@@ -433,6 +433,7 @@ void sensorDevice_zcltriggerCmdHandler(zcl_triggerEffect_t *pTriggerEffect)
 			break;
 	}
 }
+#endif
 
 /*********************************************************************
  * @fn      sensorDevice_zclIdentifyQueryRspCmdHandler
@@ -475,11 +476,17 @@ status_t sensorDevice_identifyCb(zclIncomingAddrInfo_t *pAddrInfo, u8 cmdId, voi
 		if(pAddrInfo->dirCluster == ZCL_FRAME_CLIENT_SERVER_DIR){
 			switch(cmdId){
 				case ZCL_CMD_IDENTIFY:
+#if defined(GPIO_LED) || USE_DISPLAY
 					sensorDevice_zclIdentifyCmdHandler(pAddrInfo->dstEp, pAddrInfo->srcAddr, ((zcl_identifyCmd_t *)cmdPayload)->identifyTime);
+#else
+					g_zcl_identifyAttrs.identifyTime = ((zcl_identifyCmd_t *)cmdPayload)->identifyTime;
+#endif
 					break;
+#if defined(GPIO_LED) || USE_DISPLAY
 				case ZCL_CMD_TRIGGER_EFFECT:
 					sensorDevice_zcltriggerCmdHandler((zcl_triggerEffect_t *)cmdPayload);
 					break;
+#endif
 				default:
 					break;
 			}
@@ -640,7 +647,7 @@ s32 sensorDevice_zclCheckInTimerCb(void *arg)
 
 	if(!pPollCtrlAttr->chkInInterval){
 		poll_ctrl_wrk.zclCheckInTimerEvt = NULL;
-		return -1;
+		return -1; // delete timer
 	}
 
 	sensorDevice_zclCheckInCmdSend();
@@ -675,7 +682,7 @@ s32 sensorDevice_zclFastPollTimeoutCb(void *arg)
 	sensorDevice_zclSetFastPollMode(FALSE);
 
 	poll_ctrl_wrk.zclFastPollTimeoutTimerEvt = NULL;
-	return -1;
+	return -1; // delete timer
 }
 
 static status_t sensorDevice_zclPollCtrlChkInRspCmdHandler(zcl_chkInRsp_t *pCmd)

@@ -1,5 +1,5 @@
 /********************************************************************************************************
- * @file    board_mho_c401n.h
+ * @file    board_mho_c401.h
  *
  * @brief   This is the header file for board_mho_c401n
  *

@@ -189,6 +189,8 @@ The flashing "BT" icon is called by the "identify" command.
 
 40. Ver 0.1.4.0. Added 3 variants for [ZG-204ZV](https://pvvx.github.io/ZG-204ZV/). Modification of the reporting function. Update zhaquirks:zigbeetlc.py. Fixed EPD reset for CGG1. Added TH03_ZBPS1.0 ("Zbeacon TH01"), ZBEACON-TH01 v2.0 PCB, ZG-204ZS/ZG-204ZM, [KCTW1Z](https://github.com/pvvx/ZigbeeTLc/pull/310) - Moes ZSS-KB-TH, [TS0202_TZ3000_6ygjfyll](https://pvvx.github.io/TS0202_TZ3000_6ygjfyll) - Tuya PIR sensor.
 
+41. Ver 0.1.4.1.
+
 
 ## Make
 

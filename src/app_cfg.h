@@ -234,6 +234,26 @@
 #endif
 #endif
 
+#if (DEV_SERVICES & SERVICE_LED)
+#ifndef GPIO_LED
+#error "Set GPIO_LED!"
+#endif
+#else
+#ifdef GPIO_LED
+#error "Set SERVICE_LED!"
+#endif
+#endif
+
+#if (DEV_SERVICES & SERVICE_SCREEN)
+#if !USE_DISPLAY
+#error "Set USE_DISPLAY!"
+#endif
+#else
+#if USE_DISPLAY
+#error "Set SERVICE_SCREEN!"
+#endif
+#endif
+
 #define READ_SENSOR_TIMER_MIN_SEC 	3 // second
 
 #ifndef READ_SENSOR_TIMER_SEC
@@ -282,10 +302,6 @@ typedef enum{
  */
 #ifndef USE_REMOTE_ONOFF
 #define USE_REMOTE_ONOFF		0
-#endif
-
-#ifndef USE_UPDATE_POLLRATE
-#define USE_UPDATE_POLLRATE 	0
 #endif
 
 #define ZCL_ON_OFF_SUPPORT				(USE_TRIGGER || USE_REMOTE_ONOFF)

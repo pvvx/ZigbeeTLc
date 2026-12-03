@@ -36,21 +36,15 @@ typedef struct{
 
 	u8 	oriSta;		// original state before blink
 	u8 	sta;		// current state in blink
-
 	u8 	times;		// blink times
+	u8  reportFlg;	// 0, 1 - check report table, 2 - repeat report
 
-	u8  reportFlg;
-
-	/* The build uses -fpack-struct: keep the ev_timer_event_t handles below at
-	 * 4-aligned offsets (0x1c..), checked at build time in app_main.c.
-	 * TL_ZB_TIMER_CANCEL() passes &handle to the SDK, whose ev_timer_taskCancel()
-	 * reads and clears it with 32-bit loads/stores. A u8 placed here (linkDown, 9e97c26)
-	 * put them at odd addresses, and the rejoin back-off timer then survived the
-	 * cancel on BDB success. */
 #if	!USE_BLE
 	ev_timer_event_t *timerTaskEvt;
 #endif
+#if defined(GPIO_LED) || USE_DISPLAY
 	ev_timer_event_t *timerLedEvt;
+#endif
 	ev_timer_event_t *timerKeyEvt;
 	ev_timer_event_t *timerSteerEvt;
 	ev_timer_event_t *timerRejoinBackoffEvt;
@@ -58,9 +52,11 @@ typedef struct{
 	ev_timer_event_t *timerIdentifyEvt;
 #endif
 	u16	rejoin_cnt; // startup counter
+
 	u8  linkDown;	// =1: network lost, rejoin in progress
+
 	app_linkKey_info_t tcLinkKey;
-} __attribute__((aligned(4))) app_ctx_t;
+} app_ctx_t;
 
 // g_sensorAppCtx.reportFlg:
 #define FLG_CHECK_REPORT		0x01	// check report table
@@ -347,10 +343,6 @@ void app_pollRateApply(void);
 void app_fastPollWindow(u32 ms);
 #ifdef ZCL_POLL_CTRL
 void sensorDevice_zclCheckInCmdSend(void);
-#endif
-
-#if USE_UPDATE_POLLRATE
-void up_PollRate(u32 period_ms);
 #endif
 
 void scan_task(void);

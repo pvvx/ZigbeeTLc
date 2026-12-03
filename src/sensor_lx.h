@@ -37,7 +37,7 @@ typedef struct {
 	u16 k; // coef
 	u16 z; // zero
 #ifndef ZCL_THERMOSTAT_UI_CFG
-	u8 measureInterval;
+	u32 measureInterval;
 #endif
 } ilumi_cfg_t;
 
@@ -45,17 +45,20 @@ typedef struct {
 	ilumi_cfg_t cfg;
 	u16 measuredVal;
 	u16 minMeasuredVal;
+
 	u16 maxMeasuredVal;
-#ifdef ZCL_ATTR_TOLERANCE_ENABLE
-	u16 tolerance;
-#endif
-#ifdef ZCL_ATTR_LIGHT_SENSOR_TYPE_ENABLE
-	u8 lightSensorType;
-#endif
 #ifdef ZCL_ILLUMINANCE_LEVEL_SENSING
 	u16 TargetLevelzLx; // zlx
 	u32 lxTargetLevel; // lx
+#endif
+#ifdef ZCL_ATTR_TOLERANCE_ENABLE
+	u16 tolerance;
+#endif
+#ifdef ZCL_ILLUMINANCE_LEVEL_SENSING
 	u8 levelStatus;
+#endif
+#ifdef ZCL_ATTR_LIGHT_SENSOR_TYPE_ENABLE
+	u8 lightSensorType;
 #endif
 } zcl_illuminanceAttr_t;
 

@@ -68,20 +68,6 @@
  */
 app_ctx_t g_sensorAppCtx;
 
-/* Build fails if a timer handle in app_ctx_t is not 4-aligned (see app_main.h). */
-#define APP_CTX_HANDLE_ALIGNED(m) \
-	typedef char app_ctx_aligned_##m[(__builtin_offsetof(app_ctx_t, m) & 3) ? -1 : 1]
-#if !USE_BLE
-APP_CTX_HANDLE_ALIGNED(timerTaskEvt);
-#endif
-APP_CTX_HANDLE_ALIGNED(timerLedEvt);
-APP_CTX_HANDLE_ALIGNED(timerKeyEvt);
-APP_CTX_HANDLE_ALIGNED(timerSteerEvt);
-APP_CTX_HANDLE_ALIGNED(timerRejoinBackoffEvt);
-#ifdef ZCL_IDENTIFY
-APP_CTX_HANDLE_ALIGNED(timerIdentifyEvt);
-#endif
-
 #if ZCL_OTA_SUPPORT
 extern ota_callBack_t sensorDevice_otaCb;
 

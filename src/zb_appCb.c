@@ -84,7 +84,7 @@ s32 sensorDevice_bdbNetworkSteerStart(void *arg){
 		return 5000;
 
 	g_sensorAppCtx.timerSteerEvt = NULL;
-	return -1;
+	return -1; // delete timer
 }
 
 #if FIND_AND_BIND_SUPPORT
@@ -93,7 +93,7 @@ s32 sensorSwitch_bdbFindAndBindStart(void *arg){
 	bdb_findAndBindStart(BDB_COMMISSIONING_ROLE_INITIATOR);
 
 	g_sensorAppCtx.bdbFBTimerEvt = NULL;
-	return -1;
+	return -1; // delete timer
 }
 #endif
 
@@ -155,7 +155,7 @@ static s32 sensorDevice_rejoinBackoff(void *arg){
 
     if (zb_isDeviceFactoryNew()) {
     	g_sensorAppCtx.timerRejoinBackoffEvt = NULL;
-        return -1;
+        return -1; // delete timer
     }
 
     /* Joined again with the link up (by any path): stop. Each zb_rejoinReq clears the
@@ -165,9 +165,9 @@ static s32 sensorDevice_rejoinBackoff(void *arg){
 	&& !rj_tcRejoin
 #endif
 	) {
-	g_sensorAppCtx.timerRejoinBackoffEvt = NULL;
-	rj_step = 0;
-	return -1;
+    	g_sensorAppCtx.timerRejoinBackoffEvt = NULL;
+    	rj_step = 0;
+    	return -1; // delete timer
     }
 
 #if !USE_BLE
@@ -271,9 +271,7 @@ void zb_bdbInitCb(u8 status, u8 joinedNetwork){
 		}
 	}
 }
-#if USE_UPDATE_POLLRATE
-ev_timer_event_t *timer_reinit_pollRate;
-#endif
+
 /*********************************************************************
  * @fn      set_PollRate
  *
@@ -290,14 +288,7 @@ void set_PollRate(void) {
 		TL_ZB_TIMER_CANCEL(&g_sensorAppCtx.timerTaskEvt);
 	}
 #endif
-#if USE_UPDATE_POLLRATE
-	if(timer_reinit_pollRate) {
-		TL_ZB_TIMER_CANCEL(&timer_reinit_pollRate);
-	}
-	zb_setPollRate(g_zcl_thermostatUICfgAttrs.measureInterval * 4 * POLL_RATE_QUARTERSECONDS);
-#else
 	app_pollRateApply();
-#endif
 	sws_printf("set_PollRate: %dqt\n", g_zcl_pollCtrlAttrs.longPollInterval);
 }
 
@@ -350,28 +341,6 @@ void app_fastPollWindow(u32 ms) {
 	app_pollRateApply();
 }
 
-#if USE_UPDATE_POLLRATE
-
-static s32 restore_PollRate_evt(void *arg) {
-	if(poll_ctrl_wrk.zclFastPollTimeoutTimerEvt)
-		return 0;
-	set_PollRate();
-	// timer_reinit_pollRate = NULL;
-	return -1;
-}
-
-/* Set fast PollRate period (ms) */
-void up_PollRate(u32 period_ms) {
-	if(timer_reinit_pollRate) {
-		TL_ZB_TIMER_CANCEL(&timer_reinit_pollRate);
-	}
-	timer_reinit_pollRate = TL_ZB_TIMER_SCHEDULE(restore_PollRate_evt, NULL, period_ms);
-	if(!poll_ctrl_wrk.zclFastPollTimeoutTimerEvt) {
-		zb_setPollRate(4 * POLL_RATE_QUARTERSECONDS); // 2 sec
-	}
-}
-#endif
-
 /*********************************************************************
  * @fn      zbdemo_bdbCommissioningCb
  *
@@ -410,11 +379,7 @@ void zb_bdbCommissioningCb(u8 status, void *arg){
 			light_blink_start(10, 500, 500);
 #endif
 			//zb_setPollRate(POLL_RATE * 3);
-#if USE_UPDATE_POLLRATE
-			up_PollRate(32768); // 32 sec
-#else
 			set_PollRate();
-#endif
 
 #ifdef ZCL_POLL_CTRL
 		    sensorDevice_zclCheckInStart();

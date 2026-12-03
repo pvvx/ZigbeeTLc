@@ -62,7 +62,7 @@ static s32 occupancyTimerCb(void *arg) {
 	}
 #endif
 	zcl_occupAttr.timerEvt = NULL;
-	return -1;
+	return -1; // delete timer
 }
 #endif
 

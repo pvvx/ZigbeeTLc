@@ -46,6 +46,8 @@
 #define LED_OFF (!LED_ON)
 #endif
 
+#if defined(GPIO_LED) || USE_DISPLAY
+
 void light_on(void)
 {
 #ifdef GPIO_LED
@@ -73,7 +75,7 @@ void light_init(void)
 }
 */
 
-s32 zclLightTimerCb(void *arg)
+static s32 zclLightTimerCb(void *arg)
 {
 	u32 interval = 0;
 
@@ -81,7 +83,7 @@ s32 zclLightTimerCb(void *arg)
 		g_sensorAppCtx.times--;
 		if(g_sensorAppCtx.times <= 0){
 			g_sensorAppCtx.timerLedEvt = NULL;
-			return -1;
+			return -1; // delete timer
 		}
 	}
 
@@ -141,6 +143,9 @@ void light_blink_stop(void)
 	}
 }
 
+#endif // defined(GPIO_LED) || USE_DISPLAY
+
+
 /*******************************************************************
  * @brief	Button detect init:
  */
@@ -170,8 +175,7 @@ void task_keys(void) {
 		if(clock_time_exceed(g_sensorAppCtx.keyPressedTime, 14900 * 1000)) { // 15 sec
 			TL_ZB_TIMER_CANCEL(&g_sensorAppCtx.timerKeyEvt);
 			//g_sensorAppCtx.timerKeyEvt = NULL;
-			nv_resetModule(NV_MODULE_APP);
-			//init_nv_app();
+			nv_resetModule(NV_MODULE_APP);	//init_nv_app();
 #if	USE_DISPLAY
 			if(!g_zcl_thermostatUICfgAttrs.display_off) {
 				show_reset_screen();
@@ -183,16 +187,12 @@ void task_keys(void) {
 		 && clock_time_exceed(g_sensorAppCtx.keyPressedTime, BUTTON_ZIGBEE_RESET_MS * 1000)) { // 7 sec
 			g_sensorAppCtx.key_on_flag &= ~2;
 			light_on();
-#if USE_UPDATE_POLLRATE
-			set_PollRate();
-#endif
 #if	USE_DISPLAY
 			if(!g_zcl_thermostatUICfgAttrs.display_off) {
 				show_reset_screen();
 			}
 #endif // USE_DISPLAY
-			tl_bdbReset2FN();
-			//nv_resetAll();
+			tl_bdbReset2FN();	//nv_resetAll();
 		}
 #if USE_DISPLAY && defined(ZCL_THERMOSTAT_UI_CFG)
 		else if((g_sensorAppCtx.key_on_flag & 1)
