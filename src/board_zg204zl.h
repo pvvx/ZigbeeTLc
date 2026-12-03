@@ -39,12 +39,14 @@ BOARD_ZG204Z: HOBEIAN ZG-204Z (PIR only), PCB "ZG-204ZL-3.0" without the illumin
  SWS pads: VCC (square), GND, SWS
 */
 
+#if (BOARD == BOARD_ZG204ZL)
 #define BLE_MAN_STR			"Sonoff"
 #define ZCL_BASIC_MFG_NAME     {6,'S','o','n','o','f','f'} // Sonoff
-#if (BOARD == BOARD_ZG204ZL)
 #define BLE_MODEL_STR		"ZG-204ZL"
 #define ZCL_BASIC_MODEL_ID	   {10,'Z','G','-','2','0','4','Z','L','-','z'} // ZG-204ZL-z
 #else // (BOARD == BOARD_ZG204Z)
+#define BLE_MAN_STR			"HOBEIAN"
+#define ZCL_BASIC_MFG_NAME     {7,'H','O','B','E','I','A','N'} // HOBEIAN
 #define BLE_MODEL_STR		"ZG-204Z"
 #define ZCL_BASIC_MODEL_ID	   {9,'Z','G','-','2','0','4','Z','-','z'} // ZG-204Z-z
 #endif

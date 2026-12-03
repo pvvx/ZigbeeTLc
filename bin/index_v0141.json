@@ -443,10 +443,10 @@
     },
     {
         "fileVersion": 21049345,
-        "fileSize": 134018,
+        "fileSize": 134242,
         "manufacturerCode": 4417,
         "imageType": 572,
-        "sha512": "8666e0e674231b613fe03069fdfe8d7d1d1cd5c6bc5380c2d3088c8d1720d185bf44dc77de8b69fa62d24e7169f86050187e816a8589330cac072cedd54fd2f6",
+        "sha512": "ca05d1e10e41e51012d8847e0a5a53484983dc2072d572fe97b975a67e00a94621c20f35bbca39a6003d0a2a6a9b2d458e77d21fc5b9c3dea546c5bd3386f0f1",
         "otaHeaderString": "Sonoff:ZG-204ZS-z",
         "modelId": "ZG-204ZS-z",
         "manufacturerName": [
@@ -479,5 +479,18 @@
             "Tuya"
         ],
         "url": "https://github.com/pvvx/ZigbeeTLc/raw/refs/heads/master/bin/1141-023f-01413001-TS202PIR3.zigbee"
+    },
+    {
+        "fileVersion": 21049345,
+        "fileSize": 128418,
+        "manufacturerCode": 4417,
+        "imageType": 576,
+        "sha512": "8ab5b8cb1e9c30b8dc9f72aa03ca5117fc20e61265b1816df832f139ac3733a4b32e454892dcca045d9c76dcf4019b24367a42d6b93aab2e1ae38aa25b06aa0c",
+        "otaHeaderString": "Sonoff:ZG-204Z-z",
+        "modelId": "ZG-204Z-z",
+        "manufacturerName": [
+            "Sonoff"
+        ],
+        "url": "https://github.com/pvvx/ZigbeeTLc/raw/refs/heads/master/bin/1141-0240-01413001-ZG204Z.zigbee"
     }
 ]

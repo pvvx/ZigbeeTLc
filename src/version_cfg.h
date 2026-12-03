@@ -109,14 +109,14 @@
 #define BOARD_KCTW1Z				61 // Tuya KCTW1Z / Moes ZSS-KB-TH, ZigBee LCD, SHT40, CR2032
 //#define BOARD_MJWSD07MMC			62 // Xiaomi Bloetooth Temp & Humidity & CO2 BLE Sensor
 #define BOARD_TS0202_PIR3			63 // TS0202_TZ3000_6ygjfyll, PIR BS-612, CR2450
+#define BOARD_ZG204Z				64 // HOBEIAN ZG-204Z PIR, CR2450 (PCB ZG-204ZL-3.0 without lux)
 //
 //#define BOARD_ZG204ZS_V52			70 // https://github.com/pvvx/pvvx.github.io/issues/48
-#define BOARD_ZG204Z				71 // HOBEIAN ZG-204Z PIR, CR2450 (PCB ZG-204ZL-3.0 without lux)
-//#define BOARD_NEXT				72 // For new devices, use the number 72!
+//#define BOARD_NEXT				71 // For new devices, use the number 71!
 
 /* Board define */
 #ifndef BOARD
-#define BOARD					BOARD_TS0202_PIR2 // BOARD_LYWSD03MMC or BOARD_CGDK2 or ...
+#define BOARD					BOARD_ZG204Z // BOARD_LYWSD03MMC or BOARD_CGDK2 or ...
 #endif
 
 /* Chip IDs */
