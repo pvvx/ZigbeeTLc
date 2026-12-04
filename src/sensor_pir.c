@@ -53,7 +53,8 @@ static s32 occupancyTimerCb(void *arg) {
 	zcl_occupAttr.occupancy = 0;
 	g_sensorAppCtx.reportFlg = FLG_CHECK_REPORT; // check report table
 #if USE_BLINK_LED
-	light_off();
+	if(zcl_occupAttr.led_motion)
+		light_off();
 #endif
 #if USE_REMOTE_ONOFF // USE_ONOFF
 	if(g_zcl_onOffAttrs.remoteOnOff) {
@@ -115,7 +116,8 @@ void task_pir(void) {
 					}
 				}
 #if USE_BLINK_LED
-				light_blink_start(1, 50, 50);
+				if(zcl_occupAttr.led_motion)
+					light_blink_start(1, 50, 50);
 #endif
 #if !USE_SENSOR_XBR818
 				// set timer occupancy off
