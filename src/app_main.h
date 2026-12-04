@@ -198,12 +198,16 @@ typedef struct {
 	u8 trith;
 	u8 radar_en;		// 0 = PIR only, radar never powered
 #endif
+#if USE_BLINK_LED
+	u8 led_motion;		// 0 = no LED blink on motion
+#endif
 } zcl_occupancyAttr_t;
 
-#if USE_SENSOR_XBR818 || USE_SENSOR_RC2417
 typedef struct {
 	u16 delay;
+#if USE_SENSOR_XBR818 || USE_SENSOR_RC2417
 	u8  thres;
+#endif
 #if USE_SENSOR_RC2417
 	u8 zone1_m_thres;
 	u8 zone1_s_thres;
@@ -212,10 +216,12 @@ typedef struct {
 	u8 zone3_m_thres;
 	u8 zone3_s_thres;
 	u8 trith;
-	u8 radar_en;		// added later: must stay the last field (NV fallback to the old length)
+	u8 radar_en;		// added later: keep order for NV fallback to older lengths
+#endif
+#if USE_BLINK_LED
+	u8 led_motion;		// added later: must stay the last field (NV fallback to older lengths)
 #endif
 } zcl_occupancy_save_t;
-#endif
 
 extern zcl_occupancyAttr_t zcl_occupAttr;
 

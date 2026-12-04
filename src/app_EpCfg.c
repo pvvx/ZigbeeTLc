@@ -533,6 +533,12 @@ const zclAttrInfo_t dhum_attrTbl[] =
 #define ZCL_ATTRID_RADAR_TRITH			0x5107
 #define ZCL_ATTRID_RADAR_ENABLE			0x5108
 #endif
+#if USE_BLINK_LED
+#define ZCL_ATTRID_MOTION_LED			0x5109
+#ifndef DEF_MOTION_LED
+#define DEF_MOTION_LED					1
+#endif
+#endif
 
 zcl_occupancyAttr_t zcl_occupAttr = {
 	.occupancy		= 0, // bitmap
@@ -556,6 +562,9 @@ zcl_occupancyAttr_t zcl_occupAttr = {
 	.trith			= DEF_RC2417_TRITH,
 	.radar_en		= DEF_RC2417_ENABLE,
 #endif
+#if USE_BLINK_LED
+	.led_motion		= DEF_MOTION_LED,
+#endif
 };
 /* Attribute record list */
 const zclAttrInfo_t occupancy_attrTbl[] = {
@@ -575,6 +584,9 @@ const zclAttrInfo_t occupancy_attrTbl[] = {
 	{ ZCL_ATTRID_RADAR_ZONE3_S_THRES,  ZCL_DATA_TYPE_UINT8,   ACCESS_CONTROL_READ | ACCESS_CONTROL_WRITE,  (u8*)&zcl_occupAttr.zone3_s_thres},
 	{ ZCL_ATTRID_RADAR_TRITH,          ZCL_DATA_TYPE_UINT8,   ACCESS_CONTROL_READ | ACCESS_CONTROL_WRITE,  (u8*)&zcl_occupAttr.trith},
 	{ ZCL_ATTRID_RADAR_ENABLE,         ZCL_DATA_TYPE_BOOLEAN, ACCESS_CONTROL_READ | ACCESS_CONTROL_WRITE,  (u8*)&zcl_occupAttr.radar_en},
+#endif
+#if USE_BLINK_LED
+	{ ZCL_ATTRID_MOTION_LED,           ZCL_DATA_TYPE_BOOLEAN, ACCESS_CONTROL_READ | ACCESS_CONTROL_WRITE,  (u8*)&zcl_occupAttr.led_motion},
 #endif
 	{ ZCL_ATTRID_GLOBAL_CLUSTER_REVISION, ZCL_DATA_TYPE_UINT16,  ACCESS_CONTROL_READ,  (u8*)&zcl_attr_global_clusterRevision},
 };
@@ -787,23 +799,48 @@ void zcl_illuminanceConfig_save(int init) {
 
 #ifdef ZCL_OCCUPANCY_SENSING
 void zcl_occupanceConfig_save(int init) {
-#if USE_SENSOR_XBR818 || USE_SENSOR_RC2417
 	zcl_occupancy_save_t occupancy_save;
+	u16 old_len = 0;
 	u16 len = sizeof(occupancy_save);
+	// Defaults for fields absent from shorter NV items saved by older builds
+	occupancy_save.delay = DEF_OCCUPANCY_DELAY;
+#if USE_SENSOR_XBR818 || USE_SENSOR_RC2417
+	occupancy_save.thres = DEF_OCCUPANCY_THRES;
+#endif
 #if USE_SENSOR_RC2417
-	// items saved before radar_en was added are shorter and NV items are only
-	// found by a matching length: read with the length of the newest item
-	u16 old_len = __builtin_offsetof(zcl_occupancy_save_t, radar_en);
-	if(nv_flashSingleItemSizeGet(NV_MODULE_APP, NV_ITEM_APP_PIR_CFG, &len) != NV_SUCC
-		|| len != old_len)
-		len = sizeof(occupancy_save);
+	occupancy_save.zone1_m_thres = DEF_RC2417_ZONE1_M_THRES;
+	occupancy_save.zone1_s_thres = DEF_RC2417_ZONE1_S_THRES;
+	occupancy_save.zone2_m_thres = DEF_RC2417_ZONE2_M_THRES;
+	occupancy_save.zone2_s_thres = DEF_RC2417_ZONE2_S_THRES;
+	occupancy_save.zone3_m_thres = DEF_RC2417_ZONE3_M_THRES;
+	occupancy_save.zone3_s_thres = DEF_RC2417_ZONE3_S_THRES;
+	occupancy_save.trith = DEF_RC2417_TRITH;
 	occupancy_save.radar_en = DEF_RC2417_ENABLE;
 #endif
+#if USE_BLINK_LED
+	occupancy_save.led_motion = DEF_MOTION_LED;
+#endif
+	if(nv_flashSingleItemSizeGet(NV_MODULE_APP, NV_ITEM_APP_PIR_CFG, &old_len) == NV_SUCC) {
+		if(old_len == sizeof(occupancy_save)
+#if USE_BLINK_LED
+			|| old_len == __builtin_offsetof(zcl_occupancy_save_t, led_motion)
+#endif
+#if USE_SENSOR_RC2417
+			|| old_len == __builtin_offsetof(zcl_occupancy_save_t, radar_en)
+#endif
+		) {
+			len = old_len;
+		}
+	} else {
+		old_len = 0;
+	}
 	nv_sts_t ret = nv_flashReadNew(1, NV_MODULE_APP,  NV_ITEM_APP_PIR_CFG,
 			len, (u8*)&occupancy_save);
-	if(ret != NV_SUCC){
+	if(ret != NV_SUCC) {
 		occupancy_save.delay = DEF_OCCUPANCY_DELAY;
+#if USE_SENSOR_XBR818 || USE_SENSOR_RC2417
 		occupancy_save.thres = DEF_OCCUPANCY_THRES;
+#endif
 #if USE_SENSOR_RC2417
 		occupancy_save.zone1_m_thres = DEF_RC2417_ZONE1_M_THRES;
 		occupancy_save.zone1_s_thres = DEF_RC2417_ZONE1_S_THRES;
@@ -814,18 +851,15 @@ void zcl_occupanceConfig_save(int init) {
 		occupancy_save.trith = DEF_RC2417_TRITH;
 		occupancy_save.radar_en = DEF_RC2417_ENABLE;
 #endif
-	}
-#else // !USE_SENSOR_XBR818 && !USE_SENSOR_RC2417
-	u16 delay;
-	if(nv_flashReadNew(1, NV_MODULE_APP,  NV_ITEM_APP_PIR_CFG,
-			sizeof(delay), (u8*)&delay) != NV_SUCC){
-		delay = DEF_OCCUPANCY_DELAY;
-	}
+#if USE_BLINK_LED
+		occupancy_save.led_motion = DEF_MOTION_LED;
 #endif
+	}
 	if(init) {
-#if USE_SENSOR_XBR818 || USE_SENSOR_RC2417
 		zcl_occupAttr.delay = occupancy_save.delay;
+#if USE_SENSOR_XBR818 || USE_SENSOR_RC2417
 		zcl_occupAttr.thres = occupancy_save.thres;
+#endif
 #if USE_SENSOR_RC2417
 		if(occupancy_save.zone1_m_thres > 99) occupancy_save.zone1_m_thres = DEF_RC2417_ZONE1_M_THRES;
 		if(occupancy_save.zone1_s_thres > 99) occupancy_save.zone1_s_thres = DEF_RC2417_ZONE1_S_THRES;
@@ -844,16 +878,20 @@ void zcl_occupanceConfig_save(int init) {
 		zcl_occupAttr.trith = occupancy_save.trith;
 		zcl_occupAttr.radar_en = occupancy_save.radar_en ? 1 : 0;
 #endif
-#else	//!USE_SENSOR_XBR818 && !USE_SENSOR_RC2417
-		zcl_occupAttr.delay = delay;
+#if USE_BLINK_LED
+		zcl_occupAttr.led_motion = occupancy_save.led_motion ? 1 : 0;
 #endif
 	} else {
-#if USE_SENSOR_XBR818 || USE_SENSOR_RC2417
 #if USE_SENSOR_RC2417
 		if(zcl_occupAttr.radar_en) zcl_occupAttr.radar_en = 1;
 #endif
-		if(occupancy_save.delay != zcl_occupAttr.delay
+#if USE_BLINK_LED
+		if(zcl_occupAttr.led_motion) zcl_occupAttr.led_motion = 1;
+#endif
+		int cfg_changed = (occupancy_save.delay != zcl_occupAttr.delay
+#if USE_SENSOR_XBR818 || USE_SENSOR_RC2417
 			|| occupancy_save.thres != zcl_occupAttr.thres
+#endif
 #if USE_SENSOR_RC2417
 			|| occupancy_save.zone1_m_thres != zcl_occupAttr.zone1_m_thres
 			|| occupancy_save.zone1_s_thres != zcl_occupAttr.zone1_s_thres
@@ -864,17 +902,26 @@ void zcl_occupanceConfig_save(int init) {
 			|| occupancy_save.trith != zcl_occupAttr.trith
 			|| occupancy_save.radar_en != zcl_occupAttr.radar_en
 #endif
-		) {
-#if USE_SENSOR_XBR818
-			xbr818_set_cfg();
-#elif USE_SENSOR_RC2417
-			if(occupancy_save.radar_en != zcl_occupAttr.radar_en)
-				rc2417_set_enable(); // radar off, or on (and configured) at once if occupied
-			else
-				rc2417_set_cfg();
+		);
+		if(cfg_changed
+#if USE_BLINK_LED
+			|| occupancy_save.led_motion != zcl_occupAttr.led_motion
 #endif
+		) {
+			if(cfg_changed) {
+#if USE_SENSOR_XBR818
+				xbr818_set_cfg();
+#elif USE_SENSOR_RC2417
+				if(occupancy_save.radar_en != zcl_occupAttr.radar_en)
+					rc2417_set_enable(); // radar off, or on (and configured) at once if occupied
+				else
+					rc2417_set_cfg();
+#endif
+			}
 			occupancy_save.delay = zcl_occupAttr.delay;
+#if USE_SENSOR_XBR818 || USE_SENSOR_RC2417
 			occupancy_save.thres = zcl_occupAttr.thres;
+#endif
 #if USE_SENSOR_RC2417
 			occupancy_save.zone1_m_thres = zcl_occupAttr.zone1_m_thres;
 			occupancy_save.zone1_s_thres = zcl_occupAttr.zone1_s_thres;
@@ -885,21 +932,15 @@ void zcl_occupanceConfig_save(int init) {
 			occupancy_save.trith = zcl_occupAttr.trith;
 			occupancy_save.radar_en = zcl_occupAttr.radar_en;
 #endif
+#if USE_BLINK_LED
+			occupancy_save.led_motion = zcl_occupAttr.led_motion;
+#endif
 			ret = nv_flashWriteNew(1, NV_MODULE_APP, NV_ITEM_APP_PIR_CFG,
 					sizeof(occupancy_save), (u8*)&occupancy_save);
-#if USE_SENSOR_RC2417
-			if(ret == NV_SUCC) // remove the shorter item saved before radar_en was added
+			if(ret == NV_SUCC && old_len && old_len != sizeof(occupancy_save))
 				nv_flashSingleItemRemove(NV_MODULE_APP, NV_ITEM_APP_PIR_CFG, old_len);
-#endif
 			sws_puts("NV: OccupDelay saved\n");
 		}
-#else // !USE_SENSOR_XBR818 && !USE_SENSOR_RC2417
-		if(zcl_occupAttr.delay != delay) {
-			nv_flashWriteNew(1, NV_MODULE_APP, NV_ITEM_APP_PIR_CFG,
-					sizeof(zcl_occupAttr.delay), (u8*)&zcl_occupAttr.delay);
-			sws_puts("NV: OccupDelay saved\n");
-		}
-#endif // USE_SENSOR_XBR818 || USE_SENSOR_RC2417
 	}
 }
 #endif // ZCL_OCCUPANCY_SENSING

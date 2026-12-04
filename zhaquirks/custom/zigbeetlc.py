@@ -379,9 +379,49 @@ class CustomIlluminanceLevelSensing(CustomCluster, IlluminanceLevelSensing):
 		)
 		#reporting_status = ZCL_REPORTING_STATUS_ATTR
 
+class CustomOccupancySensing(CustomCluster, OccupancySensing):
+	"""Occupancy Sensing Cluster with custom switches for PIR/radar sensors."""
+
+	class AttributeDefs(OccupancySensing.AttributeDefs):
+		# 1 - radar on (default), 0 - PIR only: the radar is never powered (ZG-204ZS)
+		radar_enable = ZCLAttributeDef(
+			id=0x5108,
+			type=t.Bool,
+			access="rw",
+			is_manufacturer_specific=True,
+		)
+		# 1 - LED blink on motion (default), 0 - no LED blink on motion
+		motion_led = ZCLAttributeDef(
+			id=0x5109,
+			type=t.Bool,
+			access="rw",
+			is_manufacturer_specific=True,
+		)
+
+(
+	QuirkBuilder("HOBEIAN", "ZG-204Z-z")
+	.applies_to("Tuya", "TS202PIR1-z")
+	.applies_to("Tuya", "TS202PIR2-z")
+	.applies_to("Tuya", "TS202PIR3-z")
+	.replaces(CustomOccupancySensing, endpoint_id=1)
+	.switch(
+		CustomOccupancySensing.AttributeDefs.motion_led.name,
+		CustomOccupancySensing.cluster_id,
+		translation_key="motion_led",
+		fallback_name="Motion LED",
+	)
+	.add_to_registry()
+)
 (
 	QuirkBuilder("Sonoff", "ZG-204ZL-z")
 	.replaces(CustomIlluminanceLevelSensing, endpoint_id=1)
+	.replaces(CustomOccupancySensing, endpoint_id=1)
+	.switch(
+		CustomOccupancySensing.AttributeDefs.motion_led.name,
+		CustomOccupancySensing.cluster_id,
+		translation_key="motion_led",
+		fallback_name="Motion LED",
+	)
 	.sensor(
 		IlluminanceLevelSensing.AttributeDefs.level_status.name,
 		IlluminanceLevelSensing.cluster_id,
@@ -547,24 +587,27 @@ class CustomIlluminanceLevelSensing(CustomCluster, IlluminanceLevelSensing):
 		fallback_name="zlx target",
 		mode="box",
 	)
+	.replaces(CustomOccupancySensing, endpoint_id=1)
+	.switch(
+		CustomOccupancySensing.AttributeDefs.motion_led.name,
+		CustomOccupancySensing.cluster_id,
+		translation_key="motion_led",
+		fallback_name="Motion LED",
+	)
 	.add_to_registry()
 )
-class CustomOccupancySensing(CustomCluster, OccupancySensing):
-	"""Occupancy Sensing Cluster with the radar switch of the ZG-204ZS (RC2417)."""
-
-	class AttributeDefs(OccupancySensing.AttributeDefs):
-		# 1 - radar on (default), 0 - PIR only: the radar is never powered
-		radar_enable = ZCLAttributeDef(
-			id=0x5108,
-			type=t.Bool,
-			access="rw",
-			is_manufacturer_specific=True,
-		)
 
 zg204zv_quirk = (
 	QuirkBuilder("Sonoff", "ZG-204ZV1-z")
 	.applies_to("Sonoff", "ZG-204ZV2-z")
 	.replaces(CustomIlluminanceLevelSensing, endpoint_id=1)
+	.replaces(CustomOccupancySensing, endpoint_id=1)
+	.switch(
+		CustomOccupancySensing.AttributeDefs.motion_led.name,
+		CustomOccupancySensing.cluster_id,
+		translation_key="motion_led",
+		fallback_name="Motion LED",
+	)
 	.sensor(
 		IlluminanceLevelSensing.AttributeDefs.level_status.name,
 		IlluminanceLevelSensing.cluster_id,
@@ -636,7 +679,6 @@ zg204zv_quirk = (
 (
 	zg204zv_quirk.clone()
 	.applies_to("Sonoff", "ZG-204ZS-z")
-	.replaces(CustomOccupancySensing, endpoint_id=1)
 	.switch(
 		CustomOccupancySensing.AttributeDefs.radar_enable.name,
 		CustomOccupancySensing.cluster_id,
