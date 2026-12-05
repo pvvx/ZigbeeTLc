@@ -912,10 +912,18 @@ void zcl_occupanceConfig_save(int init) {
 #if USE_SENSOR_XBR818
 				xbr818_set_cfg();
 #elif USE_SENSOR_RC2417
-				if(occupancy_save.radar_en != zcl_occupAttr.radar_en)
+				if(occupancy_save.radar_en != zcl_occupAttr.radar_en) {
 					rc2417_set_enable(); // radar off, or on (and configured) at once if occupied
-				else
-					rc2417_set_cfg();
+				} else if(occupancy_save.delay != zcl_occupAttr.delay
+					|| occupancy_save.zone1_s_thres != zcl_occupAttr.zone1_s_thres
+					|| occupancy_save.zone2_m_thres != zcl_occupAttr.zone2_m_thres
+					|| occupancy_save.zone2_s_thres != zcl_occupAttr.zone2_s_thres
+					|| occupancy_save.zone3_m_thres != zcl_occupAttr.zone3_m_thres
+					|| occupancy_save.zone3_s_thres != zcl_occupAttr.zone3_s_thres) {
+					/* only for values the radar gets (see cfg_build): it ignores commands while tracking, so a change
+					 * power-cycles it (debounced) */
+					rc2417_cfg_changed();
+				}
 #endif
 			}
 			occupancy_save.delay = zcl_occupAttr.delay;

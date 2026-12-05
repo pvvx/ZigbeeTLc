@@ -379,6 +379,9 @@ void app_task(void)
 #if (DEV_SERVICES & SERVICE_PIR)
 	task_pir();
 #endif
+#if USE_SENSOR_RC2417
+	rc2417_task();
+#endif
 	if(bdb_isIdle()) {
 		// report handler
 		if(zb_isDeviceJoinedNwk()) {
@@ -440,6 +443,9 @@ void app_task(void)
 					g_sensorAppCtx.timerTaskEvt = TL_ZB_TIMER_SCHEDULE(sensors_timer_cb, NULL, SENSORS_TIMER_MS);
 			}
 			sws_buffer_flush();
+#if USE_SENSOR_RC2417
+			if(!rc2417_busy())	// radar configuration running: stay awake
+#endif
 			drv_pm_lowPowerEnter();
 		}
 #endif // !USE_BLE
