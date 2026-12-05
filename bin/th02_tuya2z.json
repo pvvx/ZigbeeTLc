@@ -4,7 +4,7 @@
         "fileSize": 133010,
         "manufacturerCode": 4417,
         "imageType": 54179,
-        "sha512": "f68f45c0adb4384dfa77ff206ce513a9a3eeb7f651d32289a4ec3b8f943cc5082ecb8180674695b8c625c6a46a531fd76cfca3d2e84f6a931cb23cb51f35e190",
+        "sha512": "c35a980aab75c177584639cd11ee9da897e5d691d0585c5298f50e162bbf8a0f02ac4e2d61eb964bafbb13a9204c5cac97b72831ce7ed919196b30afa644502c",
         "otaHeaderString": "Tuya to ZigbeeTlc",
         "url": "https://github.com/pvvx/ZigbeeTLc/raw/refs/heads/master/bin/1141-d3a3-01993001-TH02Zz_v0141.zigbee"
     }

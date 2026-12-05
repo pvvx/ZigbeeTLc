@@ -4,7 +4,7 @@
         "fileSize": 131186,
         "manufacturerCode": 4742,
         "imageType": 514,
-        "sha512": "2558d88c8c4f3182ef9bb802f7cd6b91a82d60b0521efce632f9f8fba0dee60aff891ff7f727c7f4a15746bc96f1dea3f3cd374f7e84cdf0845f134ffd3a1957",
+        "sha512": "25c4c5cfca3144f33022e47add4d525afb123c15be878ddb796b054fc16570d8211da6913c5e0376a615522210892ca6c9396adbc40379121f5974f154d58f25",
         "otaHeaderString": "Sonoff to ZigbeeTlc",
         "url": "https://github.com/pvvx/ZigbeeTLc/raw/refs/heads/master/bin/1286-0202-10933607-ZBTH01z_v0141.zigbee"
     }

@@ -4,7 +4,7 @@
         "fileSize": 134882,
         "manufacturerCode": 4417,
         "imageType": 513,
-        "sha512": "b5794e474c7fe0054e700b9a10c48f1c3bcbf1717a1cedd081fc2879ea7c0f84e1af2cb8a8f1ebbe9e5e4eaaec6bf9dd4110580cf343e2f2b1f5174433743895",
+        "sha512": "09f8fab0216aaf4ddf4738f6dd063a90b12712f1375e278d104c3bbea4298cdb82f0def44f87658237e9b04d0730a47c750de3403394f309638ff554a7d2f7cc",
         "otaHeaderString": "MiaoMiaoCe:MHO-C401-z",
         "modelId": "MHO-C401-z",
         "manufacturerName": [
@@ -17,7 +17,7 @@
         "fileSize": 135202,
         "manufacturerCode": 4417,
         "imageType": 514,
-        "sha512": "98fd149edd56a34933879fc2421769e6baed15e7205ad8189b7918ccad98a66efc96cd2efb3b13c7848b52828f817d40152215c3249cc6ff223e9fc91e412656",
+        "sha512": "2953b43045bd41556cc676c83de2ce96026fd9a5f0480436951019a5d97273738ca81296809df9008e370aea408891d053c9e34de27ea54c2e78a43967c2ef4b",
         "otaHeaderString": "Qingping:CGG1-z",
         "modelId": "CGG1-z",
         "manufacturerName": [
@@ -30,7 +30,7 @@
         "fileSize": 134290,
         "manufacturerCode": 4417,
         "imageType": 518,
-        "sha512": "1cd98ce5d7c9fc2c9724ad9fb3ae8faf40f55ca1529181e45d68f03b00302cac09549eb5ca5f05c287561b09eb8d982385d1bbc2f0a6ca2f3e55c3cc32eb7cab",
+        "sha512": "826669ae1efdf9b34cfb0092285ee73080c9ba6cb0215ef10d5634ca44fd6b88cc97a41b0d2e22dfd7ea7d4e5929a8d5d1f6b26635cf88091394970c4a4920e6",
         "otaHeaderString": "Qingping:CGDK2-z",
         "modelId": "CGDK2-z",
         "manufacturerName": [
@@ -43,7 +43,7 @@
         "fileSize": 134642,
         "manufacturerCode": 4417,
         "imageType": 519,
-        "sha512": "77eb4e4000718ef37c51c3692ad12c85106594e1586af9c71af4953ff11664563e9c3c1ffa20ebfad2aab7f5426435dc9a56ce08465accb15541768a75efbfbb",
+        "sha512": "1cbf3cf035d50a7eff4ececd307b1776efb70d400ddf6dae1a54b00e13214c929edc591c89524ad51cd6907d8629b2aaffa4959b87f6e8f176325b54da1a6be2",
         "otaHeaderString": "Qingping:CGG1N-z",
         "modelId": "CGG1N-z",
         "manufacturerName": [
@@ -56,7 +56,7 @@
         "fileSize": 134290,
         "manufacturerCode": 4417,
         "imageType": 520,
-        "sha512": "3f16b894f3190bf6402420c7026e21ec2ae7b4aeeca757be6985e166fa4ca7cac19b5499cb0c13628056ab9d989c48198f2018588b3fa15aeacbce2592f93d1b",
+        "sha512": "e26fc3d6821882ee847e735422092b95187c9af31dc0c587d51690052e96ff2f69392637ff31e8cd28a008898df9056e1822fd2ae3d9db8d1267e40528dfb55b",
         "otaHeaderString": "MiaoMiaoCe:MHO-C401N-z",
         "modelId": "MHO-C401N-z",
         "manufacturerName": [
@@ -69,7 +69,7 @@
         "fileSize": 134674,
         "manufacturerCode": 4417,
         "imageType": 522,
-        "sha512": "8a07faae6d923a80d9b955f48bb668cbfa317c318adcf75c4541ced64cbc5e2109e1970f8ef1016b4a7bda941d5a25dd6c9c3fedc1c418de51a2d1971031d605",
+        "sha512": "0d46b12b1a47690ec5476f5bdb73611984a1877e01f24a20ab6cc2512fe8c73f3ca62f7d7535bfb114569cb278c075800eb4acd04cd230a86ce82724c84eb8d5",
         "otaHeaderString": "Xiaomi:LYWSD03MMC-z",
         "modelId": "LYWSD03MMC-z",
         "manufacturerName": [
@@ -82,7 +82,7 @@
         "fileSize": 133618,
         "manufacturerCode": 4417,
         "imageType": 523,
-        "sha512": "54ed7c6b1ffec2f4ce96d2d4580faaa7fac2d2336a76d39083f7a190374a6f3fbd75460e36c6f10a8836c1a947c40dda70f0a5fa6efa36c59cbf644f18e7a814",
+        "sha512": "22393a87ecc535c1260487e96954ed06be9b5854dde2967f53cf2c5cb2bd655f124063afda4780617c174b711cca4de91c43e110eaa6dcb4263cd176cf74e362",
         "otaHeaderString": "MiaoMiaoCe:MHO-C122-z",
         "modelId": "MHO-C122-z",
         "manufacturerName": [
@@ -95,7 +95,7 @@
         "fileSize": 132754,
         "manufacturerCode": 4417,
         "imageType": 525,
-        "sha512": "d11c0924937d3407053682d1c84fd1d5b20290d7dcaca935fd42ac77290a8dfeadb5e7684435d3f8f15661e1fc92236bec596e2093effaa231357063b04d7f18",
+        "sha512": "05cc9df6d43d9ea38e7c61c38d30d14a5b0bfdaa6ddb3480f3b8c63238ef4bb1367d8ed9eb9545c942ab147bad80c00b3d11429291dda69ca5f142b6c2fa26d5",
         "otaHeaderString": "Xiaomi:MJWSD06MMC-z",
         "modelId": "MJWSD06MMC-z",
         "manufacturerName": [
@@ -108,7 +108,7 @@
         "fileSize": 133330,
         "manufacturerCode": 4417,
         "imageType": 529,
-        "sha512": "3d535df25b04f7d4e153ffc20b49bbc0d606c5271ee4ce07ff5e327ebd4be26452a18fe22ae2b9e746ac1235604f4839eb9b8f967be2e896509f0fbf5f9a2d2c",
+        "sha512": "e126b958e4c41994f3fe07cc79ea0a73edf34bdc17ee48a9993a3c27a4f4fb515acbc4ed9ad56cd0f0f2938fa8966447da262058a5ee491717c38103039594b0",
         "otaHeaderString": "Tuya:TS0201-z",
         "modelId": "TS0201-z",
         "manufacturerName": [
@@ -121,7 +121,7 @@
         "fileSize": 132482,
         "manufacturerCode": 4417,
         "imageType": 534,
-        "sha512": "3f59491f0c44e2af09a17da8ef30082c2dc0cb495f8689ac27643870d4825e5cd12a149e74c14d284429cdeebeb13efefc6370a6a87e6b9f90503d1ba9dd41ac",
+        "sha512": "2b4536641d5ee7da663ce3153865533472a071afcfb104b70d4caedf59fda74cf7a192f9e7fdd046e35022feab0624c7b7586a2cab113e060a798f9e694c5a0a",
         "otaHeaderString": "Tuya:TH03Z-z",
         "modelId": "TH03Z-z",
         "manufacturerName": [
@@ -134,7 +134,7 @@
         "fileSize": 133010,
         "manufacturerCode": 4417,
         "imageType": 539,
-        "sha512": "ef67116580b90ce35c70b885260d2ca968b644375174e2df5f822e81505d2c5dae40d33808598dd5a2626316d3b28000faab0000c95492f6b2b5574a1eb312a9",
+        "sha512": "f0b72633131ca4df7809c50a2519ee60a7dac8bf951af5ae902263b933ca53d8d493d2b39c8e30d25fdef1ffbf5f0053229b76f2c30af342c5ffbf17f2e2960a",
         "otaHeaderString": "Tuya:ZTH01-z",
         "modelId": "ZTH01-z",
         "manufacturerName": [
@@ -147,7 +147,7 @@
         "fileSize": 133010,
         "manufacturerCode": 4417,
         "imageType": 540,
-        "sha512": "bdf44b51040634a2cedce3abc6975d1a555bdaa45ee3fa38597f9ff422213866fd526bdc9509691180b81550c56d3aadebf56e7ca3d38e37fca76fef7b1ebf65",
+        "sha512": "eed4f1b6b80ad6d5c0b9aac04952fa497b9537e8c5e8d34921abef168bfc01bf187d2ccf0d37f80757b40de3840c123ee6f260563ad76cf47cca233421cbf91e",
         "otaHeaderString": "Tuya:ZTH02-z",
         "modelId": "ZTH02-z",
         "manufacturerName": [
@@ -160,7 +160,7 @@
         "fileSize": 135746,
         "manufacturerCode": 4417,
         "imageType": 542,
-        "sha512": "ae22ed9c14bd601fe3bbdcbc82b41712fbf7d49b81d48852769d174e787f2916e525ca8f95e910305c13902e7e6982849d6f0ed83a30f8c299d2afffa8812f91",
+        "sha512": "79b2ca64ab9a9d75d93e48458f3f6ad87b1dc5fe3de162238bbaa359cd3e8887b860369557d46149bc94d7016b6330becceca519a28030f45695d6239d85392d",
         "otaHeaderString": "Sonoff:TH03-z",
         "modelId": "TH03-z",
         "manufacturerName": [
@@ -173,7 +173,7 @@
         "fileSize": 133810,
         "manufacturerCode": 4417,
         "imageType": 543,
-        "sha512": "e54d44b194842de9bd109fffb6bd606be8828a228d0aacef8802d0c35204bab60df733d37d6a99fe6f2152f4b4d822c9aab67b2cbe0b82ae58cc4b67665a8a3a",
+        "sha512": "247d8720489774830d44f1366487f13a0a4268d8247ae0cbd48488c123db3ef950eef9d3a87727c53cbeab75b0724865343cbfeb8aa998d8b27c895dde9d2249",
         "otaHeaderString": "Tuya:LKTMZL02-z",
         "modelId": "LKTMZL02-z",
         "manufacturerName": [
@@ -186,7 +186,7 @@
         "fileSize": 135234,
         "manufacturerCode": 4417,
         "imageType": 545,
-        "sha512": "ba7a7169f19f97416c2f9ce7bfa2c0279d6764b97548e4e138c20a8becce6265a05addf03e7cb298f46ff4c36927bbfd9dd4c68aca6e44a819b0713656eeb685",
+        "sha512": "3e78e06d66e1b696e91cd2158821017ff1f81155dfb52d53077191df632224c7b4f4b953094a8879e1cfccec36381ca4da6c34ccdbf0478bcd2a2b7130d8b128",
         "otaHeaderString": "Tuya:TH05-z",
         "modelId": "TH05-z",
         "manufacturerName": [
@@ -199,7 +199,7 @@
         "fileSize": 129986,
         "manufacturerCode": 4417,
         "imageType": 549,
-        "sha512": "e0133f6dbe2fcd0879a97e9cdaaa7a7cfa7dda40b3f7f25dcdfe658d9eb980cadcab5512db623e512e83996584c87e4debfd31e3fe66284ea63256dc8e6ea13f",
+        "sha512": "ee6a49894ab828d7c85e0472f6365679086edb36a3dd85bf202eead118054d2c34b9229191cec1297a262a77d5418961f283c72989cedfe07b117d75a3eb927a",
         "otaHeaderString": "Tuya:ZY-ZTH02-z",
         "modelId": "ZY-ZTH02-z",
         "manufacturerName": [
@@ -212,7 +212,7 @@
         "fileSize": 131458,
         "manufacturerCode": 4417,
         "imageType": 550,
-        "sha512": "c873fc82306005b52838b017fb6af7feabcf8855173baa03234a7f9e0dadf0885346cc14e993e05310f3ea75b6e97cd7536476a1af210232db07767f7a37ce88",
+        "sha512": "a780c70bc78c947f72afb2b38f1f758cc32bdbda6634a12700300a48640a5453c030ac5699bab501d9c0780bbe8b459b7b598b3fb878b029e536848f8689e352",
         "otaHeaderString": "Tuya:ZY-ZTH01-z",
         "modelId": "ZY-ZTH01-z",
         "manufacturerName": [
@@ -225,7 +225,7 @@
         "fileSize": 130466,
         "manufacturerCode": 4417,
         "imageType": 551,
-        "sha512": "e9800ca41a7de621a5ccb0453d1a8a867eadae5e5e65229bb224e28eb69a172db73bcec1aba94d02a8ed93abd74c88ca313f5ede0965b7a5a5fb214e6197c026",
+        "sha512": "f2b17a053e2739c436dcdc6292db9c7e1a44f8921526f1b6d6abf073016068c175045546e7c2a3c33eb437a73821d2bb37157067e789084d8ebbe69f8aaca74a",
         "otaHeaderString": "Tuya:ZG-227Z-z",
         "modelId": "ZG-227Z-z",
         "manufacturerName": [
@@ -235,10 +235,10 @@
     },
     {
         "fileVersion": 21049345,
-        "fileSize": 128402,
+        "fileSize": 128530,
         "manufacturerCode": 4417,
         "imageType": 552,
-        "sha512": "d6352bc6bd8135e7b499b3a1edd0e0ed8914671e18c1041f3bbb879c2115131d6cd997e7c2c1d33c9eb4ff85d4c2d782e482cee82249debb75fd49b5f25ae3f3",
+        "sha512": "761041807c8787e89262993272ac36bd718d2ca1d296e97630c3eba86ff8eac45425fb8d5a66b8ef5182652ee113185df76c00be5cf0767358081525b1f7cac8",
         "otaHeaderString": "Tuya:TS202PIR1-z",
         "modelId": "TS202PIR1-z",
         "manufacturerName": [
@@ -248,10 +248,10 @@
     },
     {
         "fileVersion": 21049345,
-        "fileSize": 128354,
+        "fileSize": 128402,
         "manufacturerCode": 4417,
         "imageType": 553,
-        "sha512": "527576e6459fabe4caf1f00bbb4b17d8123eabed99d74e35db5caf8917efe8fb4cad6fc30690be01a16f6059ae897f9c5ccfea81209bb9f7e2334f56dbcc88c2",
+        "sha512": "c66284fe9c0e41580a8d9932f4b1fd1ce294d283754ab80a06b46f3d38a6cc00647e2bc274ce42fef19cdb385291eaca98010fb9d206ffb859149fb8fec2321c",
         "otaHeaderString": "Tuya:TS202PIR2-z",
         "modelId": "TS202PIR2-z",
         "manufacturerName": [
@@ -264,7 +264,7 @@
         "fileSize": 133490,
         "manufacturerCode": 4417,
         "imageType": 556,
-        "sha512": "fdcf69461c55800bb48b210b4a58060b4540fb3bffd71e9b74ff0014b21f9c4c1408e003d82c0e41a5798da6433b9873fb7429bce9cd2304b267bc9fdc344bad",
+        "sha512": "087420336df98f5a59227937b47db008f85b3a6f376e8f2306d4b5da1bea4b133cb554c68b841bbfc5e7e551d9749ba0626ac5f86c09899b0df69a0ec8782dd4",
         "otaHeaderString": "Sonoff:ZG-303Z-z",
         "modelId": "ZG-303Z-z",
         "manufacturerName": [
@@ -277,7 +277,7 @@
         "fileSize": 131186,
         "manufacturerCode": 4417,
         "imageType": 557,
-        "sha512": "24d7dd6d8aac618a18ecb4f3ac07f42bb6256d84005cb930e97e96fde877f38dd961739c2c157f1283d7d460560529e6eb6b4d120388e73f8b837ad062f209e5",
+        "sha512": "5e4b92fe5e05ca5178a848f17898908697cba631e0f6a42d823558dbd182d4b6ae00753fdc2fee3408a0b00e0dba6fff420353c9740957996c03ed808b41b763",
         "otaHeaderString": "ZBeacon:TH01-z",
         "modelId": "TH01-z",
         "manufacturerName": [
@@ -290,7 +290,7 @@
         "fileSize": 131170,
         "manufacturerCode": 4417,
         "imageType": 558,
-        "sha512": "9c7fa456e6f63231000dadcf377d15956734f9bb7f4be6a19b1071b5c04edd44632ce68fdd7c430227c3c1ff306d6a0019a372e4298f57e671dc246b84e83f9d",
+        "sha512": "f74465dbaf9c53dc77e164606b2a8648b7e4f35fff948a14ae01d0ae442f62c794c9b01e56285156843a7d76afdaef4e31666dd68ededd5504350afac0d8dfa3",
         "otaHeaderString": "ZBeacon:MC-z",
         "modelId": "MC-z",
         "manufacturerName": [
@@ -303,7 +303,7 @@
         "fileSize": 131170,
         "manufacturerCode": 4417,
         "imageType": 559,
-        "sha512": "5226dc0ea0dd884c10a65ea335f3f3c39cf8b7a3053d6dd92f76541c5bf825ed2781fed86e7586184dc447eeef3bafa0dafdfac3ab5b166a48cfdef0a09f69cb",
+        "sha512": "d16f435dc8256a73b2c06353082d215bf0b2274b33a1b9f980d546a9535709188943d5794b44d9241c21ab221ec55773f1db73527882d1dd7d1f1bfccdcff594",
         "otaHeaderString": "ZBeacon:TH01-2-z",
         "modelId": "TH01-2-z",
         "manufacturerName": [
@@ -316,7 +316,7 @@
         "fileSize": 131938,
         "manufacturerCode": 4417,
         "imageType": 560,
-        "sha512": "037c167c9ed53d3478cbade2cdbb01ca10fa6b9748c85b9179761db386bb0bbd2970753a3d11cef1df9459ce6c46c89fc1857643384e6412eda0c0fa01862611",
+        "sha512": "076cc37a4629441fb160c52238aa5988114f24882611f5bef2067d88cf46f27edb123354f5a101df86d2ab117f4dc4e1145b7a1f7eea9e88fc2653d418834e77",
         "otaHeaderString": "Tuya:TY0201-z",
         "modelId": "TY0201-z",
         "manufacturerName": [
@@ -326,10 +326,10 @@
     },
     {
         "fileVersion": 21049345,
-        "fileSize": 130098,
+        "fileSize": 130210,
         "manufacturerCode": 4417,
         "imageType": 562,
-        "sha512": "af53b0b3b3791279acc1f41d8ce2f03d39362e7ad7a62616a18d1614b05dcf304877b1fd2d0a52227e049b85820ec7cb299ddad966b7be931b400e58ddfc4ca7",
+        "sha512": "1ea86c71cf98815550eea9311c7c30189df0f54a280407a42b488b460bd21a33ed27b835be9a6a2c0894fbb52d873064d50775b9329e6e6e2a25b886b3b1a9df",
         "otaHeaderString": "Sonoff:ZG-204ZL-z",
         "modelId": "ZG-204ZL-z",
         "manufacturerName": [
@@ -339,10 +339,10 @@
     },
     {
         "fileVersion": 21049345,
-        "fileSize": 132946,
+        "fileSize": 133090,
         "manufacturerCode": 4417,
         "imageType": 563,
-        "sha512": "fce02f50cfc38c3ae0a77f79401acbfc3583c2055d9b5621a530bc3e02a30d08d8cc041554db7f121f83e74ecb4eb1a4870bd3c9b32e2a351e85dcfe86843cf9",
+        "sha512": "e8128909eb2657c29a93c9e4a2e5e9d0e3faae35b7485d9969e283e09f49d8ed6aac9577fb6d8fbd8156eb6e506a08e800955f3b8abe5d1f8ab0a841acdac7a0",
         "otaHeaderString": "Sonoff:ZG-204ZV-z",
         "modelId": "ZG-204ZV-z",
         "manufacturerName": [
@@ -355,7 +355,7 @@
         "fileSize": 130818,
         "manufacturerCode": 4417,
         "imageType": 564,
-        "sha512": "f8a4144f7fa93e2676c149f2a2b8a5e6005e87f199564507ddadf1b2eb66b42406e0aeaaaf899526209cd450b1ca8e191555956790a1b54388d364a397b15234",
+        "sha512": "0233ff8f2cb8fde83fa4d192660fd3ee7f327a7fe2cd5fc17cf03b235310f6e2e8e7915d947f3f4d59e6e33e9a722b00b6ac690c31372483f15b56aec42a3859",
         "otaHeaderString": "Wing:TS0201-z",
         "modelId": "TS0201-z",
         "manufacturerName": [
@@ -368,7 +368,7 @@
         "fileSize": 132530,
         "manufacturerCode": 4417,
         "imageType": 565,
-        "sha512": "6536cda71bda082ba6e3b889e060e3a87b1f27f13b5a46e3165933af67ff02d327519c45cb3484aaecfcd8feba5bad38ffedf3a904cfb9f17d732d7356ce28a6",
+        "sha512": "fc7c6babba4595e456845bb038261c885e69fac252aef2aea6b3abc83380f22ace62a80fdf97095ad8e00dcdd53f0d2ef980fde2213fb94ae41db792707af96b",
         "otaHeaderString": "HOBEIAN:ZG223Z-z",
         "modelId": "ZG223Z-z",
         "manufacturerName": [
@@ -378,10 +378,10 @@
     },
     {
         "fileVersion": 21049345,
-        "fileSize": 130610,
+        "fileSize": 130738,
         "manufacturerCode": 4417,
         "imageType": 567,
-        "sha512": "396951bb9dd87bab7c7ec8df532a1f68cb94c4d728d57a7eec11dbd38aa2f0f87ef5239891b80c69d0af27ce7de2f57f87e8c1921506ca9d66757e5270612105",
+        "sha512": "ae7296fc68f29a5d913753dc727a8a9e06a84d56b98aa188a8c2e610f9c69af7c5b35b46fdabd848b77bb2cea61387988a7d15e4a2f4b7a0a78ed87867a6da72",
         "otaHeaderString": "Sonoff:ZG-204ZV1-z",
         "modelId": "ZG-204ZV1-z",
         "manufacturerName": [
@@ -391,10 +391,10 @@
     },
     {
         "fileVersion": 21049345,
-        "fileSize": 132994,
+        "fileSize": 133122,
         "manufacturerCode": 4417,
         "imageType": 568,
-        "sha512": "8b99930593f050c6ef2cfbce103e1e6703375f8e209512c2a3701864d52a63fe4d0dbf67d61c5540f0b1ca5b1e877ad53290873c1885d30e50a74752d69e838c",
+        "sha512": "3b21ce2d4cde2e3b62f9cdfa398dc8de142beac04a82bc2f94337933c659b57e624de432a9252470f10a5bd03739c4767296912ed351296c5d93bd2e780be1e2",
         "otaHeaderString": "Sonoff:ZG-204ZV2-TH-z",
         "modelId": "ZG-204ZV2-TH-z",
         "manufacturerName": [
@@ -404,10 +404,10 @@
     },
     {
         "fileVersion": 21049345,
-        "fileSize": 130658,
+        "fileSize": 130770,
         "manufacturerCode": 4417,
         "imageType": 569,
-        "sha512": "fe8deeb417aae046d597e32907683c62b22f6940d300e9d25790c86ca21573a3baaf4426988c05ed67228bb50e756b0bd1d9a416a7c74e6b9283e464322ab43b",
+        "sha512": "16a9ce1ae73d42aa96ed1c56861d39e4124ae2b2cfecc4cf7d1f9cbf8d5aa980a903b71976323b231cb7fd63fab9df518bb7c07bb8bd38e27216f3484e399ee7",
         "otaHeaderString": "Sonoff:ZG-204ZV2-z",
         "modelId": "ZG-204ZV2-z",
         "manufacturerName": [
@@ -420,7 +420,7 @@
         "fileSize": 129394,
         "manufacturerCode": 4417,
         "imageType": 570,
-        "sha512": "78c4dae7bef57cce88b04c6a782ddfdde7db685e71f0d47a7c70ff5ad72eb68719ee78377f0025e656f3df7d30609c104f8af4cd2525babd7cce0330472a08aa",
+        "sha512": "1f9aadc064652d9ee7ac02b94e98b8cfae894fbf4c98a7e4c9a397f1fb9ae47eb4760d0796390d8b10522f76c77a3daed18b2193ee0a4fe80a3bce858c9123fa",
         "otaHeaderString": "ZBeacon:TH01-2-z",
         "modelId": "TH01-2-z",
         "manufacturerName": [
@@ -433,7 +433,7 @@
         "fileSize": 131234,
         "manufacturerCode": 4417,
         "imageType": 571,
-        "sha512": "4b7b016e68e99d5623af41de3d437a30d1bee631fa1e037cd15824cae0fedc79471b5c52401b244f165be733b1c0e8bf543fd26bd5643dda85ea9137232ce3c6",
+        "sha512": "601fab8cc726f6f86d7f4cee3efd944e6fc70c2550d7e9ac774d0fb0f408c2a7b5e8fcfc07260271ba01d2ac3891594360fed04911478fbdeeec0d6fbc525517",
         "otaHeaderString": "ZBeacon:TH03-ZBPS-z",
         "modelId": "TH03-ZBPS-z",
         "manufacturerName": [
@@ -443,10 +443,10 @@
     },
     {
         "fileVersion": 21049345,
-        "fileSize": 134242,
+        "fileSize": 137010,
         "manufacturerCode": 4417,
         "imageType": 572,
-        "sha512": "ca05d1e10e41e51012d8847e0a5a53484983dc2072d572fe97b975a67e00a94621c20f35bbca39a6003d0a2a6a9b2d458e77d21fc5b9c3dea546c5bd3386f0f1",
+        "sha512": "9919f2ca0e9dea68ee116aa41191c7418e20485bf6c435bdc6f508705953459da274c3cfc2e908aaa1c5ad4d05738af6bc92e7bb54cc9316f1f752e447f202d9",
         "otaHeaderString": "Sonoff:ZG-204ZS-z",
         "modelId": "ZG-204ZS-z",
         "manufacturerName": [
@@ -459,7 +459,7 @@
         "fileSize": 135490,
         "manufacturerCode": 4417,
         "imageType": 573,
-        "sha512": "ea7729ec866139811727a7c145d5127544b8aea075ee86627dfb676539bb8481981096ec0da0dffa9419f128b450fd956e23fc7153ecf544e9ab462625f6e6d0",
+        "sha512": "197934d2b46d93257f15cf4be952e7eb9d3e563f919f30fadfcdff159f5701e79a6d80836d4757bba1fd60589aeff4183af6d3d326ed5a012b87a5d1f2d4206e",
         "otaHeaderString": "Tuya:KCTW1Z-z",
         "modelId": "KCTW1Z-z",
         "manufacturerName": [
@@ -469,10 +469,10 @@
     },
     {
         "fileVersion": 21049345,
-        "fileSize": 128402,
+        "fileSize": 128530,
         "manufacturerCode": 4417,
         "imageType": 575,
-        "sha512": "02bf6d9fa0285e0ece28868057bcfee241c86589b50fece145d9cb7a07853779ca15e3f28c619716fe5d0bdc7440eb632d5fb2043ee0be5aca4e6c3f3130d96f",
+        "sha512": "932e4c36a88c553b7b60764838d4f50bb085464fcf3f3335f2f57d88d134ffad760bf64a503700580d17f40513bc25f39a967d0c2ad6163d4d9dc25ac6c3df71",
         "otaHeaderString": "Tuya:TS202PIR3-z",
         "modelId": "TS202PIR3-z",
         "manufacturerName": [
@@ -482,10 +482,10 @@
     },
     {
         "fileVersion": 21049345,
-        "fileSize": 128418,
+        "fileSize": 128530,
         "manufacturerCode": 4417,
         "imageType": 576,
-        "sha512": "8ab5b8cb1e9c30b8dc9f72aa03ca5117fc20e61265b1816df832f139ac3733a4b32e454892dcca045d9c76dcf4019b24367a42d6b93aab2e1ae38aa25b06aa0c",
+        "sha512": "c88fe947cf2f14c2f6d7380b0d13554c1322cf19c5cc005555194b3824d75ae4ba30a7781bab61bbe8f7ac4fc2fd49d003d0b2ad4e9d1e9a65b61c963d95805c",
         "otaHeaderString": "Sonoff:ZG-204Z-z",
         "modelId": "ZG-204Z-z",
         "manufacturerName": [

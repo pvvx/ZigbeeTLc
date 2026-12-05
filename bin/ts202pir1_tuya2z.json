@@ -1,10 +1,10 @@
 [
     {
         "fileVersion": 2291740673,
-        "fileSize": 128402,
+        "fileSize": 128530,
         "manufacturerCode": 4417,
         "imageType": 54179,
-        "sha512": "e474207db0304b76c73a274d0f001a90d44a3f98f4d6f633607be27e293774fce1d89e01d0b53f52762d19dd8b39c6bd73ff2e76d791cbeb24a2d1619611a2ab",
+        "sha512": "7f487540fdcec5b59ffb94a968b8efc2378a2975eb82a7b8e4144a1bc555b69a4012bdb9e44a196c288a53090b61b0e0b6de597a3dbccfde3f13711319b49c24",
         "otaHeaderString": "Tuya to ZigbeeTlc",
         "url": "https://github.com/pvvx/ZigbeeTLc/raw/refs/heads/master/bin/1141-d3a3-88993001-TS202PIR1_v0141.zigbee"
     }
