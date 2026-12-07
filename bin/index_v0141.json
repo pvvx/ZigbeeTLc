@@ -492,5 +492,18 @@
             "Sonoff"
         ],
         "url": "https://github.com/pvvx/ZigbeeTLc/raw/refs/heads/master/bin/1141-0240-01413001-ZG204Z.zigbee"
+    },
+    {
+        "fileVersion": 21049345,
+        "fileSize": 137010,
+        "manufacturerCode": 4417,
+        "imageType": 583,
+        "sha512": "495a67bdebf4c89287f6650fe3f8f7d1051c680fbac74b0cce0121f3581b4c4656497c92e104f0524d4b577d5b1185b9613073ab59b24dc98137a8b0367964f7",
+        "otaHeaderString": "Sonoff:ZG-204ZS-z",
+        "modelId": "ZG-204ZS-z",
+        "manufacturerName": [
+            "Sonoff"
+        ],
+        "url": "https://github.com/pvvx/ZigbeeTLc/raw/refs/heads/master/bin/1141-0247-01413001-ZG204ZSV52.zigbee"
     }
 ]
