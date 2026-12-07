@@ -91,6 +91,7 @@
 | 61 | 0x023D | [KCTW1Z](https://github.com/pvvx/ZigbeeTLc/pull/310) Moes ZSS-KB-TH | [ZigBee](https://github.com/pvvx/ZigbeeTLc) |
 | 63 | 0x023F | [TS0202_TZ3000_6ygjfyll](https://pvvx.github.io/TS0202_TZ3000_6ygjfyll) | [ZigBee](https://github.com/pvvx/ZigbeeTLc) |
 | 64 | 0x0240 | [ZG-204Z](https://pvvx.github.io/ZG-204ZL-3.0) HOBEIAN PIR Motion Sensor (ZG-204ZL-3.0 PCB without lux sensor) | [ZigBee](https://github.com/pvvx/ZigbeeTLc) |
+| 71 | 0x0247 | [ZG-204ZS / ZG-204ZM](https://github.com/pvvx/pvvx.github.io/issues/50) PCB variant (radar UART PD7/PA0, LED PB4, button PD3) | [ZigBee](https://github.com/pvvx/ZigbeeTLc) |
 
 * [Identification numbers of all firmwares](https://github.com/pvvx/pvvx.github.io?tab=readme-ov-file#id-numbers-of-alternative-firmware)
 

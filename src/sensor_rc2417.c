@@ -69,7 +69,7 @@ static void rc2417_uart_flush_rx(void) {
 
 static void rc2417_uart_init(void) {
 	reg_clk_en0 |= FLD_CLK0_UART_EN; // Enable UART peripheral clock
-	uart_gpio_set(UART_TX_PB1, UART_RX_PB7);
+	uart_gpio_set((UART_TxPinDef)RC2417_UART_TX_PIN, (UART_RxPinDef)RC2417_UART_RX_PIN); // board pins
 	s_ring_head = s_ring_tail = 0;
 	drv_uart_init(115200, s_rx_dma, sizeof(s_rx_dma), rc2417_uart_rx_cb);	// RX and TX by DMA
 }

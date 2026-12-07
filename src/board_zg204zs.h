@@ -10,11 +10,11 @@
 
 #include "version_cfg.h"
 
-#if (BOARD == BOARD_ZG204ZS)
+#if (BOARD == BOARD_ZG204ZS) || (BOARD == BOARD_ZG204ZS_V52)
 
 #define DEV_SERVICES (SERVICE_ZIGBEE | SERVICE_OTA | SERVICE_PIR | SERVICE_ILLUMI | SERVICE_LED)
 
-/* Pin assignments for ZG-204ZS V5.2 / ZG-204ZM:
+/* BOARD_ZG204ZS pin assignments (table in https://github.com/pvvx/ZigbeeTLc/pull/308):
    TLSR8258F512ET32
    GPIO_PA1 - KEY / Button 1 (Active LOW, 10k pullup)
    GPIO_PA7 - SWS (debug TX / flash)
@@ -26,6 +26,17 @@
    GPIO_PC4 - Illuminance Sensor ADC input (C4P)
    GPIO_PD4 - PIR sensor motion input (Active HIGH)
    GPIO_PD7 - LED to +Vbat (Active LOW)
+
+   BOARD_ZG204ZS_V52: ZG-204ZS / ZG-204ZM PCB with other pins (stock firmware: uart_gpio_set(PD7, PA0),
+   LED and button pins checked by continuity test, see https://github.com/pvvx/ZigbeeTLc/pull/308):
+   GPIO_PA0 - Radar UART RX (MCU RX <- Radar T pin, 115200 8N1)
+   GPIO_PB4 - LED to +Vbat (Active LOW)
+   GPIO_PD3 - KEY / Button 1 (Active LOW, 10k pullup)
+   GPIO_PD7 - Radar UART TX (MCU TX -> Radar R pin, 115200 8N1)
+   GPIO_PB1, GPIO_PB7 - not used (10k pull-up, as in the stock firmware)
+   PIR, radar power/OUT, illuminance and VBAT pins are the same as above.
+   Both PCBs can be marked "V5.2": if the BOARD_ZG204ZS image leaves the LED dark, the button dead
+   and the radar silent, the board is this variant.
 */
 
 #define BLE_MODEL_STR		"ZG-204ZS"
@@ -43,23 +54,40 @@
 #define	USE_DISPLAY			0
 
 // KEY, BUTTON
-#define BUTTON1				GPIO_PA1
 #define BUTTON1_ON			0
+#if (BOARD == BOARD_ZG204ZS_V52)
+#define BUTTON1				GPIO_PD3
+#define PD3_INPUT_ENABLE	1
+#define PD3_DATA_OUT		0
+#define PD3_OUTPUT_ENABLE	0
+#define PD3_FUNC			AS_GPIO
+#define PULL_WAKEUP_SRC_PD3 PM_PIN_PULLUP_10K
+#else
+#define BUTTON1				GPIO_PA1
 #define PA1_INPUT_ENABLE	1
 #define PA1_DATA_OUT		0
 #define PA1_OUTPUT_ENABLE	0
 #define PA1_FUNC			AS_GPIO
 #define PULL_WAKEUP_SRC_PA1 PM_PIN_PULLUP_10K
+#endif
 
 // LED
 #define USE_BLINK_LED		1
 #define LED_ON				0
 #define LED_OFF				1
+#if (BOARD == BOARD_ZG204ZS_V52)
+#define GPIO_LED			GPIO_PB4
+#define PB4_FUNC	  		AS_GPIO
+#define PB4_OUTPUT_ENABLE	1
+#define PB4_INPUT_ENABLE	1
+#define PB4_DATA_OUT		LED_OFF
+#else
 #define GPIO_LED			GPIO_PD7
 #define PD7_FUNC	  		AS_GPIO
 #define PD7_OUTPUT_ENABLE	1
 #define PD7_INPUT_ENABLE	1
 #define PD7_DATA_OUT		LED_OFF
+#endif
 
 // I2C
 #define	USE_I2C_DRV			I2C_DRV_NONE
@@ -102,6 +130,25 @@
 #define PB6_INPUT_ENABLE	1
 #define PULL_WAKEUP_SRC_PB6	PM_PIN_PULLDOWN_100K
 
+#if (BOARD == BOARD_ZG204ZS_V52)
+// Radar UART Pins: PD7 (TX) and PA0 (RX)
+#define RC2417_UART_TX_PIN	GPIO_PD7
+#define PD7_FUNC			AS_GPIO
+#define PD7_OUTPUT_ENABLE	1
+#define PD7_INPUT_ENABLE	1
+#define PD7_DATA_OUT		1
+#define PULL_WAKEUP_SRC_PD7	PM_PIN_PULLUP_10K
+
+#define RC2417_UART_RX_PIN	GPIO_PA0
+#define PA0_FUNC			AS_GPIO
+#define PA0_OUTPUT_ENABLE	0
+#define PA0_INPUT_ENABLE	1
+#define PULL_WAKEUP_SRC_PA0	PM_PIN_PULLUP_10K
+
+// PB1, PB7: not used, 10k pull-up (as in the stock firmware)
+#define PULL_WAKEUP_SRC_PB1	PM_PIN_PULLUP_10K
+#define PULL_WAKEUP_SRC_PB7	PM_PIN_PULLUP_10K
+#else
 // Radar UART Pins: PB1 (TX) and PB7 (RX)
 #define RC2417_UART_TX_PIN	GPIO_PB1
 #define PB1_FUNC			AS_GPIO
@@ -115,6 +162,7 @@
 #define PB7_OUTPUT_ENABLE	0
 #define PB7_INPUT_ENABLE	1
 #define PULL_WAKEUP_SRC_PB7	PM_PIN_PULLUP_10K
+#endif
 
 // illuminance sensor
 #define USE_SENSOR_LX		1 // =1 - ADC = Ur, =2 - ADC = Us, =3 ZG-223Z
@@ -156,5 +204,5 @@
 	#define	DEBUG_INFO_TX_PIN	    GPIO_SWS //print
 #endif
 
-#endif // (BOARD == BOARD_ZG204ZS)
+#endif // (BOARD == BOARD_ZG204ZS) || (BOARD == BOARD_ZG204ZS_V52)
 #endif // _BOARD_ZG204ZS_H_
