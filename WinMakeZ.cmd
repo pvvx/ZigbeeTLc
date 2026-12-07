@@ -118,6 +118,9 @@ make -s -j VERSION_BIN=%SWVER% PROJECT_NAME=TS202PIR3 POJECT_DEF="-DBOARD=BOARD_
 make -s -j clean
 make -s -j VERSION_BIN=%SWVER% PROJECT_NAME=ZG204Z POJECT_DEF="-DBOARD=BOARD_ZG204Z" ZNAME="Sonoff:ZG-204Z-z"
 @if not exist "bin\ZG204Z%SWVER%.bin" goto :error
+make -s -j clean
+make -s -j VERSION_BIN=%SWVER% PROJECT_NAME=ZG204ZSV52 POJECT_DEF="-DBOARD=BOARD_ZG204ZS_V52" ZNAME="Sonoff:ZG-204ZS-z"
+@if not exist "bin\ZG204ZSV52%SWVER%.bin" goto :error
 @rem
 python3 make_z\zb_bin_ota.py bin\ZTS0201Z3000%SWVER%.bin bin\TS0201z%SWVER% -m0x1141 -i0xd3a3 -v0x01983001 -s"Tuya to ZigbeeTlc"
 python3 make_z\zb_bin_ota.py bin\ZTH01Z%SWVER%.bin bin\TH01Zz%SWVER% -m0x1141 -i0xd3a3 -v0x01993001 -s"Tuya to ZigbeeTlc"

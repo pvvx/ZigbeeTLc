@@ -542,7 +542,7 @@ const zclAttrInfo_t dhum_attrTbl[] =
 
 zcl_occupancyAttr_t zcl_occupAttr = {
 	.occupancy		= 0, // bitmap
-#if (BOARD == BOARD_ZG204ZS)
+#if (BOARD == BOARD_ZG204ZS) || (BOARD == BOARD_ZG204ZS_V52)
 	.sensor_type	= 2, // 2 = PIR and Radar (Dual)
 #else
 	.sensor_type	= 0, // = PIR
@@ -769,7 +769,7 @@ void zcl_illuminanceConfig_save(int init) {
 		icfg.measureInterval = READ_SENSOR_TIMER_SEC;
 #endif
 	}
-#if (BOARD == BOARD_ZG204ZS)
+#if (BOARD == BOARD_ZG204ZS) || (BOARD == BOARD_ZG204ZS_V52)
 	if(icfg.z == 29400) {
 		icfg.z = ADC_LX_ZERO_DEF;
 	}
