@@ -49,6 +49,9 @@
 #define I2C_GROUP 			I2C_GPIO_GROUP_C0C1
 #define	USE_I2C_DRV			I2C_DRV_HARD
 #define	I2C_CLOCK			400000 // 400 kHz
+// Boards without external pull-ups (WHT20 variant) need the internal ones, as in the stock firmware
+#define PULL_WAKEUP_SRC_PC0	PM_PIN_PULLUP_10K
+#define PULL_WAKEUP_SRC_PC1	PM_PIN_PULLUP_10K
 
 // Sensor T&H
 #define USE_SENSOR_CHT8305		0
