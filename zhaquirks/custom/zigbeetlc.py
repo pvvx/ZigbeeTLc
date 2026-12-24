@@ -79,7 +79,7 @@ class CustomUserInterfaceCluster(CustomCluster, UserInterface):
 			access="rw",
 			is_manufacturer_specific=True,
 		)
-		# Measurement interval, step 1 second, range: 3..255 seconds. Default 10 seconds.
+		# Measurement interval, step 1 second, range: 3..60 seconds (3..40 if the default is below 20 seconds). Default 20 seconds.
 		measurement_interval = ZCLAttributeDef(
 			id=0x0107,
 			type=t.uint8_t,
@@ -182,7 +182,7 @@ class CustomUserInterfaceCluster(CustomCluster, UserInterface):
 		CustomUserInterfaceCluster.AttributeDefs.measurement_interval.name,
 		CustomUserInterfaceCluster.cluster_id,
 		min_value=3,
-		max_value=255,
+		max_value=60,
 		unit=UnitOfTime.SECONDS,
 		translation_key="measurement_interval",
 		fallback_name="Measurement interval",
@@ -259,7 +259,7 @@ class CustomUserInterfaceCluster(CustomCluster, UserInterface):
 		CustomUserInterfaceCluster.AttributeDefs.measurement_interval.name,
 		CustomUserInterfaceCluster.cluster_id,
 		min_value=3,
-		max_value=255,
+		max_value=60,
 		unit=UnitOfTime.SECONDS,
 		translation_key="measurement_interval",
 		fallback_name="Measurement interval",
@@ -301,7 +301,7 @@ class CustomUserInterfaceCluster(CustomCluster, UserInterface):
 		CustomUserInterfaceCluster.AttributeDefs.measurement_interval.name,
 		CustomUserInterfaceCluster.cluster_id,
 		min_value=3,
-		max_value=255,
+		max_value=60,
 		unit=UnitOfTime.SECONDS,
 		translation_key="measurement_interval",
 		fallback_name="Measurement interval",
@@ -482,7 +482,7 @@ class CustomOccupancySensing(CustomCluster, OccupancySensing):
 		CustomIlluminanceLevelSensing.AttributeDefs.meas_interval.name,
 		CustomIlluminanceLevelSensing.cluster_id,
 		min_value=3,
-		max_value=255,
+		max_value=60,
 		unit=UnitOfTime.SECONDS,
 		translation_key="measurement_interval",
 		fallback_name="Measurement interval",
@@ -523,7 +523,7 @@ class CustomOccupancySensing(CustomCluster, OccupancySensing):
 		CustomUserInterfaceCluster.AttributeDefs.measurement_interval.name,
 		CustomUserInterfaceCluster.cluster_id,
 		min_value=3,
-		max_value=255,
+		max_value=40,
 		unit=UnitOfTime.SECONDS,
 		translation_key="measurement_interval",
 		fallback_name="Measurement interval",
@@ -665,20 +665,20 @@ zg204zv_quirk = (
 		unit=LIGHT_LUX,
 		mode="box",
 	)
+)
+(
+	zg204zv_quirk.clone()
+	.applies_to("Sonoff", "ZG-204ZS-z")
 	.number(
 		CustomIlluminanceLevelSensing.AttributeDefs.meas_interval.name,
 		CustomIlluminanceLevelSensing.cluster_id,
 		min_value=3,
-		max_value=255,
+		max_value=60,
 		unit=UnitOfTime.SECONDS,
 		translation_key="measurement_interval",
 		fallback_name="Measurement interval",
 		mode="box",
 	)
-)
-(
-	zg204zv_quirk.clone()
-	.applies_to("Sonoff", "ZG-204ZS-z")
 	.switch(
 		CustomOccupancySensing.AttributeDefs.radar_enable.name,
 		CustomOccupancySensing.cluster_id,
@@ -687,7 +687,20 @@ zg204zv_quirk = (
 	)
 	.add_to_registry()
 )
-zg204zv_quirk.add_to_registry()
+(
+	zg204zv_quirk
+	.number(
+		CustomIlluminanceLevelSensing.AttributeDefs.meas_interval.name,
+		CustomIlluminanceLevelSensing.cluster_id,
+		min_value=3,
+		max_value=40,
+		unit=UnitOfTime.SECONDS,
+		translation_key="measurement_interval",
+		fallback_name="Measurement interval",
+		mode="box",
+	)
+	.add_to_registry()
+)
 (
 	QuirkBuilder("HOBEIAN", "ZG-223Z-z")
 	.removes(CustomUserInterfaceCluster.cluster_id, cluster_type=ClusterType.Client)
@@ -720,7 +733,7 @@ zg204zv_quirk.add_to_registry()
 		CustomUserInterfaceCluster.AttributeDefs.measurement_interval.name,
 		CustomUserInterfaceCluster.cluster_id,
 		min_value=3,
-		max_value=255,
+		max_value=60,
 		unit=UnitOfTime.SECONDS,
 		translation_key="measurement_interval",
 		fallback_name="Measurement interval",
