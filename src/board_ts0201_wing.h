@@ -58,7 +58,7 @@ None: 3.0..3.4
 #define USE_BATTERY 	BATTERY_2AAA
 
 // DISPLAY
-#define SHOW_SMILEY			0
+#define SHOW_SMILEY			1 // square ZTH05-like LCD variant has smiley segments (comfort_smiley option)
 #define	USE_DISPLAY			1
 #define LCD_BUF_SIZE		6
 #define LCD_CMP_BUF_SIZE	(LCD_BUF_SIZE + 1)
