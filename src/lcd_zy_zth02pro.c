@@ -116,6 +116,30 @@ void show_temp_symbol(u8 symbol) {
 	}
 }
 
+#if SHOW_SMILEY
+/* 0 = "     " off,
+ * 1 = " ^-^ "
+ * 2 = " -^- "
+ * 3 = " ooo "
+ * 4 = "(   )"
+ * 5 = "(^-^)" happy
+ * 6 = "(-^-)" sad
+ * 7 = "(ooo)" */
+_SCR_CODE_SEC_
+void show_smiley(u8 state){
+	scr.display_buff[3] &= ~(BIT(0) | BIT(1)| BIT(4));
+	if(state & 1) {
+		scr.display_buff[3] |= BIT(0);
+	}
+	if(state & 2) {
+		scr.display_buff[3] |= BIT(1);
+	}
+	if(state & 4) {
+		scr.display_buff[3] |= BIT(4);
+	}
+}
+#endif // SHOW_SMILEY
+
 _SCR_CODE_SEC_
 void show_ble_symbol(bool state){
 	if (state)
