@@ -24,8 +24,8 @@
  GPIO_PA7 - SWS, free, (debug TX)
  GPIO_PB1 - TX
  GPIO_PC2 - LED (+Vbat)
- GPIO_PB5 - R lx
- GPIO_PB6 - R lx
+ GPIO_PB5 - lx sensor power (out "1")
+ GPIO_PB6 - lx sensor ADC
  GPIO_PB7 - RX
  GPIO_PD4 - KEY (GND)
  GPIO_PC3 - SDA
@@ -162,20 +162,23 @@
 
 // illuminance sensor
 #define USE_SENSOR_LX		2 // =1 - ADC = Ur, =2 - ADC = Us, =3 ZG-223Z
-#define GPIO_ADC_PULL		PM_PIN_PULLUP_10K
+#define USE_SENSOR_LX_UR	1 // USE_SENSOR_LX == 2 with ADC = Ur (as =1)
 
 #define DEF_MIN_LEVEL_ZLX		13000 // ILLUMINANCE_LEVEL_SENSING ~20 lx
 #define READ_SENSOR_TIMER_SEC 	15 // default, second
 
-#define GPIO_ILLUMI_ADC		GPIO_PB5
-#define SHL_ADC_ILLUMI		B5P // see in adc.h ADC_InputPchTypeDef
-
-#define GPIO_ILLUMI_ON		GPIO_PB6
-#define ILLUMI_POWER_ON		0
-#define PB6_DATA_OUT		ILLUMI_POWER_ON
+#define GPIO_ILLUMI_ADC		GPIO_PB6
+#define SHL_ADC_ILLUMI		B6P // see in adc.h ADC_InputPchTypeDef
 #define PB6_OUTPUT_ENABLE	0
 #define PB6_INPUT_ENABLE	1
 #define PB6_FUNC			AS_GPIO
+
+#define GPIO_ILLUMI_ON		GPIO_PB5
+#define ILLUMI_POWER_ON		1
+#define PB5_DATA_OUT		(!ILLUMI_POWER_ON)
+#define PB5_OUTPUT_ENABLE	0
+#define PB5_INPUT_ENABLE	1
+#define PB5_FUNC			AS_GPIO
 
 // VBAT
 #define SHL_ADC_VBAT		1  // "B0P" in adc.h

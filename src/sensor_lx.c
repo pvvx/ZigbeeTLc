@@ -45,7 +45,7 @@ int read_illumi_sensor(void) {
 #endif
 	// calculation of values
 	if(adcvbat > adclx) {
-#if USE_SENSOR_LX == 2 // =1 - ADC = Ur, =2 - ADC = Us
+#if (USE_SENSOR_LX == 2) && !defined(USE_SENSOR_LX_UR) // =1 or USE_SENSOR_LX_UR - ADC = Ur, =2 - ADC = Us
 		adclx = adcvbat - adclx; // Ubat - Usense = Ur
 #endif
 		adclx <<= 16;
@@ -62,7 +62,7 @@ int read_illumi_sensor(void) {
 			adclx >>= 16;
 		}
 	} else {
-#if USE_SENSOR_LX == 2 // =1 - ADC = Ur, =2 - ADC = Us
+#if (USE_SENSOR_LX == 2) && !defined(USE_SENSOR_LX_UR) // =1 or USE_SENSOR_LX_UR - ADC = Ur, =2 - ADC = Us
 		adclx = 0;
 #else
 		adclx = g_zcl_illuminanceAttrs.cfg.k;
