@@ -7,7 +7,7 @@
 
 #include "version_cfg.h"
 
-#if (BOARD == BOARD_ZG303Z)
+#if (BOARD == BOARD_ZG303Z) || (BOARD == BOARD_ZG303Z_ZBEACON)
 
 #define DEV_SERVICES (SERVICE_ZIGBEE | SERVICE_OTA | SERVICE_THS | SERVICE_PLM | SERVICE_LED)
 
@@ -44,6 +44,33 @@
 #define PD4_INPUT_ENABLE	1
 #define	PULL_WAKEUP_SRC_PD4	PM_PIN_PULLUP_10K // Board has hardware pull-ups
 
+#if BOARD == BOARD_ZG303Z_ZBEACON
+// I2C Sensor (Zbeacon ZG-303Z variant, imageType 0x0202: swapped PC0=SCL, PC1=SDA, no ext pull-ups)
+#define USE_I2C_DRV			I2C_DRV_SOFT
+#define I2C_CLOCK			100000
+
+#define I2C_SCL				GPIO_PC0
+#define PC0_FUNC			AS_GPIO
+#define PC0_INPUT_ENABLE	1
+#define PC0_OUTPUT_ENABLE	0
+#define PC0_DATA_OUT		0
+#define PULL_WAKEUP_SRC_PC0	PM_PIN_PULLUP_10K
+
+#define I2C_SDA				GPIO_PC1
+#define PC1_FUNC			AS_GPIO
+#define PC1_INPUT_ENABLE	1
+#define PC1_OUTPUT_ENABLE	0
+#define PC1_DATA_OUT		0
+#define PULL_WAKEUP_SRC_PC1	PM_PIN_PULLUP_10K
+
+// Sensor T&H
+#define USE_SENSOR_CHT8305		1
+#define USE_SENSOR_CHT8215		1
+#define USE_SENSOR_AHT20_30		1
+#define USE_SENSOR_SHT4X		1
+#define USE_SENSOR_SHTC3		1
+#define USE_SENSOR_SHT30		1
+#else
 // I2C Sensor
 // Warning: SCL and SDA markings are swapped on the PCB
 #define I2C_GROUP 			I2C_GPIO_GROUP_C0C1
@@ -60,6 +87,8 @@
 #define USE_SENSOR_SHT4X		1
 #define USE_SENSOR_SHTC3		0
 #define USE_SENSOR_SHT30		1
+
+#endif
 
 // LED
 //#define USE_BLINK_LED		1 // Debug
@@ -98,5 +127,5 @@
 	#define	DEBUG_INFO_TX_PIN	    GPIO_SWS //print
 #endif
 
-#endif // BOARD == BOARD_ZG303Z
+#endif // BOARD == BOARD_ZG303Z || BOARD == BOARD_ZG303Z_ZBEACON
 #endif /* _BOARD_ZG303Z_H_ */
