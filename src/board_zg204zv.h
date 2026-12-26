@@ -168,6 +168,8 @@
 
 #if (BOARD == BOARD_ZG204ZV2_TH) // PB5 = lx sensor power, PB6 = ADC
 #define USE_SENSOR_LX_UR	1 // USE_SENSOR_LX == 2 with ADC = Ur (as =1)
+#define USE_SENSOR_LX_LINEAR	1 // lx = Ur/Ub * k (as in the stock firmware)
+#define ADC_LX_COEF_DEF		3000
 
 #define GPIO_ILLUMI_ADC		GPIO_PB6
 #define SHL_ADC_ILLUMI		B6P // see in adc.h ADC_InputPchTypeDef
