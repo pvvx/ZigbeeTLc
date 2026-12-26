@@ -50,10 +50,12 @@ int read_illumi_sensor(void) {
 #endif
 		adclx <<= 16;
 		adclx /= adcvbat; // Ub/Ur = 0..65535
+#ifndef USE_SENSOR_LX_LINEAR
 		adclx *= adclx;
 		adclx >>= 16;	 // 0..0xfffe
 		adclx *= adclx;
 		adclx >>= 16; // 0..0xfffc
+#endif
 		if(adclx < g_zcl_illuminanceAttrs.cfg.z) {
 			adclx = 0;
 		} else {
